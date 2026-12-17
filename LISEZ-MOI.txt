@@ -1,0 +1,24 @@
+MICHEL ENSEIGNE — PROJET ANDROID (V25)
+
+Ce projet enveloppe le fichier HTML V25 dans une application Android WebView.
+La compilation APK se fait dans GitHub Actions (aucun ordinateur ni Android Studio requis).
+
+ÉTAPES DEPUIS UN TÉLÉPHONE :
+1. Décompressez ce ZIP.
+2. Sur github.com, créez un compte si nécessaire puis un nouveau dépôt public nommé MichelEnseigne.
+3. Dans le dépôt, utilisez Add file > Upload files et téléversez le CONTENU du dossier décompressé
+   (y compris .github; activez l'affichage des fichiers cachés si nécessaire).
+4. Validez le téléversement sur la branche main.
+5. Ouvrez l'onglet Actions, sélectionnez "Build Michel Enseigne APK", puis Run workflow.
+6. Attendez la fin du travail. Ouvrez l'exécution terminée et téléchargez l'artifact
+   "Michel-Enseigne-APK". Décompressez l'artifact ZIP pour obtenir app-debug.apk.
+7. Installez l'APK Android. Android peut demander d'autoriser l'installation depuis le navigateur/fichiers.
+
+IMPORTANT :
+- Ceci est un APK de test (debug), pas une version signée de production.
+- Les données locales de Chrome ne sont PAS automatiquement copiées dans l'APK.
+  Avant de changer, exportez une sauvegarde JSON depuis la V25 dans Chrome.
+  Après installation, utilisez la fonction de restauration de l'application si le format est accepté.
+- Les données de l'APK sont stockées séparément de Chrome. Ne désinstallez pas l'APK sans exporter une sauvegarde.
+- Ne publiez pas le dépôt publiquement si vos fichiers contiennent des données personnelles. Le projet fourni
+  ne contient que l'application HTML et aucun dossier de données exportées.
