@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b52">
+<title>Michel Enseigne – Gestion scolaire V25</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#102b52;--gold:#d5aa45;--bg:#f3f6fa;--ink:#172338;--muted:#65748b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px 18px 18px;border-bottom:4px solid var(--gold)}
+header small{color:#e8d39d;letter-spacing:.08em}header h1{font-size:21px;margin:7px 0 3px}header p{margin:0;color:#dbe4f1;font-size:13px}
+main{max-width:900px;margin:auto;padding:16px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}
+.tabs button{white-space:nowrap;border:1px solid #d5deea;background:white;border-radius:12px;padding:10px 13px;color:var(--navy);font-weight:650}
+.tabs button.active{background:var(--navy);color:white}
+.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid #e0e7f0;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #152b4a0a}
+h2{font-size:18px;margin:0 0 13px;color:var(--navy)}h3{font-size:15px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.stat{background:#f6f8fb;border-radius:12px;padding:13px}.stat b{display:block;font-size:23px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cdd7e4;border-radius:10px;background:white;font:inherit;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+button.primary{background:var(--navy);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:700;margin-top:12px}
+button.secondary{background:#edf2f8;color:var(--navy);border:0;border-radius:9px;padding:8px 10px;font-weight:650}
+button.danger{background:#fff0ef;color:#a52a24;border:0;border-radius:9px;padding:8px 10px}
+.list{display:grid;gap:8px}.item{border:1px solid #e5eaf1;border-radius:11px;padding:11px;display:flex;justify-content:space-between;gap:8px;align-items:center}.item small{display:block;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid #e8edf3}th{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.empty{color:var(--muted);padding:14px;text-align:center}
+.profile-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}.profile-photo{width:88px;height:88px;border-radius:14px;object-fit:cover;background:#edf2f8;border:1px solid #dce4ee}.profile-block{background:#f6f8fb;border-radius:12px;padding:12px;margin:10px 0}.profile-block h3{margin-bottom:7px;color:var(--navy)}.profile-line{padding:5px 0;border-bottom:1px solid #e5eaf1}.profile-line:last-child{border:0}.item-actions{display:flex;gap:6px;flex-wrap:wrap}.item-actions button{margin:0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:16px}
+.bulletin{border:1px solid #cbd5e1;border-radius:10px;padding:18px;background:#fff;color:#172338}.bulletin-head{text-align:center;border-bottom:3px double #102b52;padding-bottom:12px;margin-bottom:14px}.bulletin-head h2{margin:5px 0}.bulletin-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.bulletin table{margin:12px 0}.bulletin th{background:#f1f5f9;color:#102b52}.bulletin-total{font-size:17px;font-weight:800;color:#102b52}.bulletin-sign{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;text-align:center}.bulletin-sign div{min-height:65px;border-top:1px solid #64748b;padding-top:7px}
+.receipt{max-width:760px;margin:12px auto;background:#fff;border:2px solid #102b52;border-radius:8px;padding:22px;color:#172338}.receipt-head{text-align:center;border-bottom:2px solid #d5aa45;padding-bottom:12px}.receipt-head h2{margin:6px 0}.receipt-title{text-align:center;font-size:20px;font-weight:800;color:#102b52;margin:18px 0}.receipt-line{padding:9px 0;border-bottom:1px solid #e2e8f0}.receipt-total{font-size:20px;font-weight:800;text-align:right;margin-top:16px;color:#102b52}.receipt-sign{display:flex;justify-content:space-between;gap:20px;margin-top:42px;text-align:center}.receipt-sign div{width:42%;border-top:1px solid #64748b;padding-top:8px;min-height:55px}
+@media print{body *{visibility:hidden!important}.bulletin,.bulletin *,.receipt,.receipt *,#liste-emplois,#liste-emplois *{visibility:visible!important}.bulletin,.receipt,#liste-emplois{position:absolute;left:0;top:0;width:100%;border:0;padding:0;margin:0}.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<header><small>ÉTABLISSEMENT SCOLAIRE • ANNÉE 2026–2027</small><h1>COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h1><p>Gestion scolaire – Discipline • Travail • Excellence</p></header>
+<div id="auth-screen" style="position:fixed;inset:0;z-index:9999;background:#f3f6fa;display:flex;align-items:center;justify-content:center;padding:18px">
+ <div class="card" style="width:min(440px,100%);padding:22px">
+  <h2 id="auth-title">Accès sécurisé – Michel Enseigne</h2>
+  <p class="note" id="auth-help">Connectez-vous avec votre compte personnel.</p>
+  <form id="auth-form"><label>Identifiant</label><input id="auth-user" autocomplete="username" required><label>Code personnel (PIN)</label><input id="auth-pin" type="password" inputmode="numeric" autocomplete="current-password" required><button class="primary" type="submit">Se connecter</button></form>
+  <p id="auth-error" class="note" style="color:#a52a24"></p>
+ </div>
+</div>
+<main>
+<nav class="tabs" aria-label="Modules">
+<button class="active" data-tab="accueil">Tableau de bord</button>
+<button data-tab="eleves">Élèves</button>
+<button data-tab="paiements">Paiements</button>
+<button data-tab="recouvrement">Recouvrement avancé</button>
+<button data-tab="finances">Finances</button>
+<button data-tab="presences">Présences</button>
+<button data-tab="notes">Notes & bulletins</button>
+<button data-tab="personnel">Personnel</button>
+<button data-tab="evaluationsPersonnel">Évaluation du personnel</button>
+<button data-tab="suiviPedagogique">Suivi pédagogique</button>
+<button data-tab="organisation">Classes & emplois du temps</button>
+<button data-tab="administratif">Administration</button>
+<button data-tab="preinscriptions">Inscriptions 2027–2028</button>
+<button data-tab="communication">Parents & communication</button>
+<button data-tab="espaceParents">Espace parents</button>
+<button data-tab="comptabilite">Comptabilité générale</button>
+<button data-tab="stocks">Stocks & fournitures</button>
+<button data-tab="examens">Examens & concours</button>
+<button data-tab="bibliotheque">Bibliothèque</button>
+<button data-tab="transport">Transport scolaire</button>
+<button data-tab="vieScolaire">Vie scolaire</button>
+<button data-tab="sauvegarde">Sauvegarde</button>
+<button data-tab="utilisateurs">Utilisateurs & accès</button>
+<button data-tab="controle">Contrôle & journal</button>
+</nav>
+<section id="accueil" class="panel active">
+<div class="card"><h2>Vue générale</h2><div class="grid">
+<div class="stat"><b id="s-eleves">0</b><span>Élèves inscrits</span></div>
+<div class="stat"><b id="s-paye">0 F</b><span>Total encaissé</span></div>
+<div class="stat"><b id="s-impaye">0 F</b><span>Reste à recouvrer*</span></div>
+<div class="stat"><b id="s-pres">0</b><span>Présences enregistrées</span></div>
+</div><p class="note">*Le reste à recouvrer est calculé uniquement à partir des frais annuels renseignés dans chaque dossier élève.</p></div>
+<div class="card"><h3>Bienvenue dans votre outil de gestion</h3><p class="note">Commencez par enregistrer les élèves, puis saisissez leurs paiements, présences et notes. Les données sont conservées sur cet appareil et dans ce navigateur.</p></div>
+<div class="card" id="direction-dashboard">
+<h2>Tableau de bord de direction</h2>
+<p class="note">Synthèse calculée automatiquement à partir des données déjà saisies dans les différents modules. Les chiffres évoluent avec vos enregistrements.</p>
+<div class="row"><div><label for="dir-mois">Mois d’analyse</label><input id="dir-mois" type="month"></div><div style="display:flex;align-items:end"><button class="secondary" type="button" onclick="imprimerTableauDirection()">Imprimer le rapport de direction</button></div></div>
+<h3 style="margin-top:16px">Effectifs et recouvrement</h3>
+<div class="grid">
+<div class="stat"><b id="dir-eleves">0</b><span>Élèves inscrits</span></div>
+<div class="stat"><b id="dir-attendu">0 F</b><span>Frais annuels attendus</span></div>
+<div class="stat"><b id="dir-encaisse">0 F</b><span>Frais scolaires encaissés</span></div>
+<div class="stat"><b id="dir-taux">0 %</b><span>Taux de recouvrement</span></div>
+</div>
+<h3 style="margin-top:16px">Situation du mois sélectionné</h3>
+<div class="grid">
+<div class="stat"><b id="dir-recettes">0 F</b><span>Recettes (paiements scolaires + autres recettes)</span></div>
+<div class="stat"><b id="dir-depenses">0 F</b><span>Dépenses (salaires + autres dépenses)</span></div>
+<div class="stat"><b id="dir-solde">0 F</b><span>Solde net du mois</span></div>
+<div class="stat"><b id="dir-salaires">0 F</b><span>Salaires restant à payer</span></div>
+</div>
+<h3 style="margin-top:16px">Effectifs par cycle</h3><div id="dir-cycles" class="list"></div>
+<h3 style="margin-top:16px">Résultats scolaires</h3><div class="grid">
+<div class="stat"><b id="dir-moyenne">—</b><span>Moyenne des notes saisies (/20)</span></div>
+<div class="stat"><b id="dir-notes">0</b><span>Notes enregistrées</span></div>
+<div class="stat"><b id="dir-absences">0</b><span>Absences du mois</span></div>
+<div class="stat"><b id="dir-discipline">0</b><span>Suivis disciplinaires</span></div>
+</div>
+<p class="note">Attention : le taux de recouvrement compare les paiements scolaires enregistrés au total des frais annuels renseignés dans les fiches élèves. Les frais de transport ne sont pas inclus. Les résultats portent sur les notes (/20) saisies dans le module Notes & bulletins. Le solde mensuel est une synthèse de trésorerie et ne remplace pas un bilan comptable.</p>
+</div>
+</section>
+<section id="eleves" class="panel">
+<div class="card"><h2>Enregistrer un élève</h2>
+<form id="form-eleve">
+<div class="row"><div><label>Nom</label><input name="nom" required></div><div><label>Prénom(s)</label><input name="prenom" required></div></div>
+<div class="row"><div><label>Sexe</label><select name="sexe"><option>F</option><option>M</option></select></div><div><label>Date de naissance</label><input name="naissance" type="date"></div></div>
+<div class="row"><div><label>Classe</label><select name="classe"><option>Garderie</option><option>Maternelle</option><option>CP</option><option>CE1</option><option>CE2</option><option>CM1</option><option>CM2</option><option>6e</option><option>5e</option><option>4e</option><option>3e</option><option>2nde</option><option>Première A</option><option>Première D</option><option>Première C</option><option>Terminale A</option><option>Terminale D</option><option>Terminale C</option></select></div><div><label>Frais annuels (FCFA)</label><input name="frais" type="number" min="0" value="0"></div></div>
+<label>Nom du parent / tuteur</label><input name="parent">
+<div class="row"><div><label>Téléphone du parent</label><input name="telephone" inputmode="tel"></div><div><label>Deuxième contact (facultatif)</label><input name="telephone2" inputmode="tel"></div></div>
+<label>Adresse / quartier (facultatif)</label><input name="adresse">
+<label>Photo de l’élève (facultatif)</label><input name="photo" id="photo-eleve" type="file" accept="image/*">
+<p class="note">La photo est conservée dans les données de cet appareil. Utilisez une image légère.</p>
+<button class="primary" type="submit">Enregistrer l’élève</button></form></div>
+<div class="card"><h2>Liste des élèves</h2><input id="recherche" placeholder="Rechercher un élève ou une classe…"><div id="liste-eleves" class="list"></div></div>
+<div class="card" id="fiche-eleve" hidden><h2>Fiche individuelle de l’élève</h2><div id="contenu-fiche"></div><button class="secondary" type="button" id="fermer-fiche">Fermer la fiche</button></div>
+</section>
+<section id="paiements" class="panel">
+<div class="card"><h2>Enregistrer un paiement</h2><form id="form-paiement">
+<label>Élève</label><select name="eleve" id="select-paiement" required></select>
+<div class="row"><div><label>Montant (FCFA)</label><input name="montant" type="number" min="1" required></div><div><label>Date</label><input name="date" type="date" required></div></div>
+<label>Motif</label><select name="motif"><option>Inscription</option><option>Frais de scolarité</option><option>TD</option><option>Autre</option></select>
+<label>Référence / observation</label><input name="reference">
+<button class="primary" type="submit">Valider le paiement</button></form></div>
+<div class="card"><h2>Historique des paiements</h2><p class="note">Chaque paiement enregistré peut donner lieu à un reçu imprimable.</p><div id="liste-paiements"></div></div><div id="zone-recu"></div>
+</section>
+<section id="recouvrement" class="panel">
+<div class="card"><h2>Échéancier des frais scolaires</h2><p class="note">Créez les échéances convenues avec chaque famille. Les paiements déjà enregistrés dans le module Paiements sont pris en compte, en priorité sur les échéances les plus anciennes.</p>
+<form id="form-echeance"><div class="row"><div><label>Élève</label><select name="eleve" id="recouvrement-eleve" required></select></div><div><label>Date limite</label><input name="date" type="date" required></div></div>
+<div class="row"><div><label>Libellé</label><select name="libelle"><option>Inscription</option><option>1er trimestre</option><option>2e trimestre</option><option>3e trimestre</option><option>Frais de TD</option><option>Autre échéance</option></select></div><div><label>Montant attendu (FCFA)</label><input name="montant" type="number" min="1" required></div></div><button class="primary" type="submit">Ajouter l’échéance</button></form></div>
+<div class="card"><h2>Objectif mensuel de recouvrement</h2><form id="form-objectif"><div class="row"><div><label>Mois</label><input name="mois" id="objectif-mois" type="month" required></div><div><label>Objectif (FCFA)</label><input name="montant" type="number" min="0" required></div></div><button class="secondary" type="submit">Enregistrer l’objectif</button></form><div class="grid" style="margin-top:12px"><div class="stat"><b id="rec-objectif">0 F</b><span>Objectif du mois</span></div><div class="stat"><b id="rec-encaisse">0 F</b><span>Encaissé ce mois</span></div><div class="stat"><b id="rec-progression">0 %</b><span>Atteinte de l’objectif</span></div></div></div>
+<div class="card"><h2>Retards et relances parents</h2><p class="note">Les relances WhatsApp sont préparées à partir du numéro enregistré dans la fiche de l’élève. Vérifiez le destinataire et envoyez vous-même le message.</p><div id="liste-retards" class="list"></div></div>
+<div class="card"><h2>Classement des classes par taux de paiement</h2><div id="classement-recouvrement" class="list"></div></div>
+<div class="card"><h2>Échéances enregistrées</h2><div id="liste-echeances" class="list"></div><button class="secondary" type="button" onclick="imprimerRecouvrement()">Imprimer le rapport des impayés</button></div>
+</section>
+<section id="finances" class="panel">
+<div class="card"><h2>Situation financière générale</h2><div class="grid">
+<div class="stat"><b id="f-attendu">0 F</b><span>Total des frais annuels attendus</span></div>
+<div class="stat"><b id="f-encaisse">0 F</b><span>Total encaissé</span></div>
+<div class="stat"><b id="f-reste">0 F</b><span>Reste total à recouvrer</span></div>
+</div><p class="note">Le reste à recouvrer est calculé individuellement pour chaque élève : les avances d'un élève ne diminuent pas la dette d'un autre.</p></div>
+<div class="card"><h2>Suivi financier par élève</h2>
+<div class="row"><div><label>Rechercher un élève</label><input id="recherche-finance" placeholder="Nom, prénom…"></div><div><label>Filtrer par classe</label><select id="filtre-classe"><option value="">Toutes les classes</option></select></div></div>
+<div id="liste-finances" class="list"></div></div>
+</section>
+<section id="presences" class="panel">
+<div class="card"><h2>Enregistrer une présence</h2><form id="form-presence">
+<label>Élève</label><select name="eleve" id="select-presence" required></select>
+<div class="row"><div><label>Date</label><input name="date" type="date" required></div><div><label>Statut</label><select name="statut"><option>Présent</option><option>Absent</option><option>Retard</option></select></div></div>
+<label>Motif / justification (facultatif)</label><input name="motif" placeholder="Ex. : maladie, rendez-vous médical…">
+<button class="primary" type="submit">Enregistrer</button></form></div>
+<div class="card"><h2>Rapport des présences</h2>
+<div class="row"><div><label>Mois</label><input type="month" id="presence-mois"></div><div><label>Classe</label><select id="presence-classe"><option value="">Toutes les classes</option></select></div></div>
+<div class="grid" style="margin-top:12px">
+<div class="stat"><b id="pres-total">0</b><span>Enregistrements</span></div><div class="stat"><b id="pres-presents">0</b><span>Présents</span></div><div class="stat"><b id="pres-absents">0</b><span>Absents</span></div><div class="stat"><b id="pres-retards">0</b><span>Retards</span></div>
+</div><div id="rapport-presences" class="list" style="margin-top:12px"></div></div>
+<div class="card"><h2>Dernières présences</h2><div id="liste-presences"></div></div>
+</section>
+<section id="notes" class="panel">
+<div class="card"><h2>Saisir une note</h2><form id="form-note">
+<label>Élève</label><select name="eleve" id="select-note" required></select>
+<div class="row"><div><label>Matière</label><input name="matiere" required></div><div><label>Note / 20</label><input name="note" type="number" min="0" max="20" step="0.25" required></div></div>
+<div class="row"><div><label>Trimestre</label><select name="periode"><option>1er trimestre</option><option>2e trimestre</option><option>3e trimestre</option></select></div><div><label>Date</label><input name="date" type="date" required></div></div>
+<button class="primary" type="submit">Enregistrer la note</button></form></div>
+<div class="card"><h2>Notes enregistrées</h2><div id="liste-notes"></div></div>
+<div class="card"><h2>Générer un bulletin trimestriel</h2>
+<p class="note">Le bulletin reprend les notes saisies pour le trimestre choisi. La moyenne est calculée sans coefficients, car aucun coefficient n'est encore défini dans l'application.</p>
+<div class="row"><div><label>Élève</label><select id="bulletin-eleve"></select></div><div><label>Trimestre</label><select id="bulletin-periode"><option>1er trimestre</option><option>2e trimestre</option><option>3e trimestre</option></select></div></div>
+<label>Appréciation / observation du conseil (facultatif)</label><textarea id="bulletin-observation" rows="2" placeholder="Observation de l'équipe pédagogique"></textarea>
+<label>Décision du conseil de classe (facultatif)</label><input id="bulletin-decision" placeholder="Ex. : Passage en classe supérieure / À suivre">
+<button class="primary" type="button" id="generer-bulletin">Afficher le bulletin</button>
+<div id="apercu-bulletin" style="margin-top:14px"></div>
+</div>
+</section>
+<section id="personnel" class="panel">
+<div class="card"><h2>Enregistrer un membre du personnel</h2>
+<form id="form-personnel">
+<div class="row"><div><label>Nom</label><input name="nom" required></div><div><label>Prénom(s)</label><input name="prenom" required></div></div>
+<div class="row"><div><label>Fonction</label><select name="fonction"><option>Enseignant(e)</option><option>Directeur des Études</option><option>Surveillant Général</option><option>Comptable</option><option>Caissier(ère)</option><option>Secrétaire</option><option>Personnel administratif</option><option>Autre</option></select></div><div><label>Matière / spécialité</label><input name="matiere" placeholder="Ex. : Mathématiques, Anglais…"></div></div>
+<div class="row"><div><label>Classes attribuées</label><input name="classes" placeholder="Ex. : 6e, 5e, 4e"></div><div><label>Téléphone</label><input name="telephone" inputmode="tel"></div></div>
+<div class="row"><div><label>Salaire mensuel prévu (FCFA)</label><input name="salaire" type="number" min="0" value="0" required></div><div><label>Date de prise de fonction</label><input name="dateDebut" type="date"></div></div>
+<label>Observation (facultatif)</label><textarea name="observation" rows="2"></textarea>
+<button class="primary" type="submit">Enregistrer le personnel</button></form></div>
+<div class="card"><h2>Effectif et masse salariale mensuelle théorique</h2><div class="grid"><div class="stat"><b id="pers-total">0</b><span>Membres du personnel</span></div><div class="stat"><b id="pers-masse">0 F</b><span>Masse salariale mensuelle prévue</span></div></div></div>
+<div class="card"><h2>Enregistrer un paiement de salaire</h2><form id="form-salaire">
+<label>Membre du personnel</label><select name="personnel" id="select-personnel" required></select>
+<div class="row"><div><label>Mois concerné</label><input name="mois" type="month" required></div><div><label>Montant versé (FCFA)</label><input name="montant" type="number" min="1" required></div></div>
+<div class="row"><div><label>Date du paiement</label><input name="date" type="date" required></div><div><label>Référence / observation</label><input name="reference"></div></div>
+<button class="primary" type="submit">Enregistrer le paiement de salaire</button></form></div>
+<div class="card"><h2>Suivi des salaires par mois</h2><label>Mois à consulter</label><input type="month" id="salaire-mois"><div class="grid" style="margin-top:12px"><div class="stat"><b id="sal-attendu">0 F</b><span>Salaires prévus pour le mois</span></div><div class="stat"><b id="sal-paye">0 F</b><span>Salaires versés</span></div><div class="stat"><b id="sal-reste">0 F</b><span>Reste à payer</span></div></div><div id="suivi-salaires" class="list" style="margin-top:12px"></div></div>
+<div class="card"><h2>Liste du personnel</h2><input id="recherche-personnel" placeholder="Rechercher par nom, fonction ou matière…"><div id="liste-personnel" class="list"></div></div>
+<div class="card"><h2>Historique des paiements de salaires</h2><div id="historique-salaires" class="list"></div></div>
+</section>
+
+
+<section id="evaluationsPersonnel" class="panel">
+<div class="card"><h2>Évaluer un membre du personnel</h2>
+<p class="note">Évaluation professionnelle interne. Les notes sont sur 5. Les appréciations doivent rester factuelles, datées et communiquées à l'employé concerné.</p>
+<form id="form-evaluation-personnel">
+<div class="row"><div><label>Membre du personnel</label><select name="personnel" id="eval-personnel" required></select></div><div><label>Période évaluée</label><input name="periode" type="month" required></div></div>
+<div class="row"><div><label>Compétence professionnelle / qualité du travail (sur 5)</label><input name="qualite" type="number" min="0" max="5" step="0.5" value="3" required></div><div><label>Assiduité (sur 5)</label><input name="assiduite" type="number" min="0" max="5" step="0.5" value="3" required></div></div>
+<div class="row"><div><label>Ponctualité (sur 5)</label><input name="ponctualite" type="number" min="0" max="5" step="0.5" value="3" required></div><div><label>Discipline / respect des consignes (sur 5)</label><input name="discipline" type="number" min="0" max="5" step="0.5" value="3" required></div></div>
+<div class="row"><div><label>Esprit d'équipe / communication (sur 5)</label><input name="equipe" type="number" min="0" max="5" step="0.5" value="3" required></div><div><label>Objectifs atteints</label><select name="objectifs"><option>Atteints</option><option>Partiellement atteints</option><option>Non atteints</option><option>Non définis</option></select></div></div>
+<label>Objectifs / résultats observés</label><textarea name="objectifsDetails" rows="2" placeholder="Résultats concrets et objectifs du mois"></textarea>
+<label>Appréciation et recommandations</label><textarea name="appreciation" rows="3" required></textarea>
+<div class="row"><div><label>Mesure proposée</label><select name="mesure"><option>Aucune</option><option>Félicitations</option><option>Prime à étudier</option><option>Formation / accompagnement</option><option>Entretien de recadrage</option><option>Avertissement à examiner</option></select></div><div><label>Évaluateur</label><input name="evaluateur" placeholder="Nom et fonction" required></div></div>
+<button class="primary" type="submit">Enregistrer l'évaluation</button></form></div>
+<div class="card"><h2>Indicateurs des évaluations</h2><div class="grid"><div class="stat"><b id="eval-total">0</b><span>Évaluations enregistrées</span></div><div class="stat"><b id="eval-moyenne">—</b><span>Moyenne générale sur 5</span></div><div class="stat"><b id="eval-primes">0</b><span>Propositions de prime</span></div></div></div>
+<div class="card"><h2>Historique des évaluations</h2><div class="row"><div><label>Filtrer par période</label><input type="month" id="eval-filtre-mois"></div><div><label>Filtrer par employé</label><select id="eval-filtre-personnel"><option value="">Tout le personnel</option></select></div></div><div id="liste-evaluations-personnel" class="list"></div></div>
+<div class="card"><h3>Règles de gestion</h3><p class="note">Une prime, une sanction ou un avertissement ne sont pas appliqués automatiquement par cette fiche. Toute décision doit être vérifiée, motivée, communiquée à l'intéressé et conforme aux règles de travail applicables. Les évaluations restent stockées localement sur cet appareil.</p></div>
+</section>
+
+
+<section id="suiviPedagogique" class="panel">
+<div class="card"><h2>Suivi pédagogique individuel</h2>
+<p class="note">Repérez les difficultés, consignez les mesures d'accompagnement et comparez les moyennes trimestrielles calculées à partir des notes déjà enregistrées (/20, sans coefficients).</p>
+<form id="form-suivi-pedagogique">
+<label>Élève</label><select name="eleve" id="suivi-eleve" required></select>
+<div class="row"><div><label>Trimestre concerné</label><select name="periode"><option>1er trimestre</option><option>2e trimestre</option><option>3e trimestre</option></select></div><div><label>Niveau de suivi</label><select name="niveau"><option>Observation</option><option>À surveiller</option><option>Accompagnement nécessaire</option><option>Suivi prioritaire</option></select></div></div>
+<div class="row"><div><label>Difficulté ou point à renforcer</label><input name="difficulte" required placeholder="Ex. : lecture, calcul, compréhension"></div><div><label>Matière concernée</label><input name="matiere" placeholder="Ex. : Mathématiques"></div></div>
+<label>Mesures pédagogiques proposées</label><textarea name="mesures" rows="2" required placeholder="Ex. : exercices ciblés, tutorat, reprise des notions"></textarea>
+<label>Recommandation / observation de l'enseignant</label><textarea name="recommandation" rows="2"></textarea>
+<div class="row"><div><label>Responsable du suivi</label><input name="responsable" required placeholder="Enseignant / Directeur des études"></div><div><label>Date du suivi</label><input name="date" type="date" required></div></div>
+<button class="primary" type="submit">Enregistrer le suivi</button></form></div>
+<div class="card"><h2>Indicateurs et comparaison des trimestres</h2>
+<div class="row"><div><label>Classe</label><select id="suivi-filtre-classe"><option value="">Toutes les classes</option></select></div><div><label>Trimestre</label><select id="suivi-filtre-periode"><option value="">Tous les trimestres</option><option>1er trimestre</option><option>2e trimestre</option><option>3e trimestre</option></select></div></div>
+<div class="grid" style="margin-top:12px"><div class="stat"><b id="ped-eleves">0</b><span>Élèves suivis</span></div><div class="stat"><b id="ped-prioritaires">0</b><span>Suivis nécessaires / prioritaires</span></div><div class="stat"><b id="ped-moyenne">—</b><span>Moyenne générale (/20)</span></div><div class="stat"><b id="ped-notes">0</b><span>Notes prises en compte</span></div></div>
+<div id="ped-comparaison" class="list"></div><div id="ped-alertes" class="list"></div>
+</div>
+<div class="card"><h2>Historique des accompagnements</h2><div id="liste-suivis-pedagogiques" class="list"></div></div>
+<div class="card"><h2>Élèves à accompagner</h2><p class="note">Liste indicative calculée à partir des notes saisies : moyenne inférieure à 10/20 sur un trimestre. Vérifiez chaque situation avec l'équipe pédagogique avant toute décision.</p><div id="ped-eleves-difficulte" class="list"></div></div>
+</section>
+
+<section id="organisation" class="panel">
+<div class="card"><h2>Créer une classe</h2>
+<form id="form-classe">
+<div class="row"><div><label>Nom de la classe</label><input name="nom" required placeholder="Ex. : 6e A, Terminale D"></div><div><label>Niveau / cycle</label><select name="niveau"><option>Garderie</option><option>Maternelle</option><option>Primaire</option><option>Collège</option><option>Lycée</option></select></div></div>
+<div class="row"><div><label>Salle (facultatif)</label><input name="salle" placeholder="Ex. : Salle 4"></div><div><label>Capacité (facultatif)</label><input name="capacite" type="number" min="1" placeholder="Ex. : 40"></div></div>
+<button class="primary" type="submit">Créer la classe</button></form></div>
+<div class="card"><h2>Classes enregistrées</h2><p class="note">Les élèves gardent leur classe indiquée dans leur dossier. Utilisez le même libellé pour faciliter le suivi.</p><div id="liste-classes" class="list"></div></div>
+<div class="card"><h2>Élaborer un emploi du temps</h2>
+<form id="form-emploi">
+<div class="row"><div><label>Classe</label><select name="classe" id="emploi-classe" required></select></div><div><label>Jour</label><select name="jour"><option>Lundi</option><option>Mardi</option><option>Mercredi</option><option>Jeudi</option><option>Vendredi</option><option>Samedi</option></select></div></div>
+<div class="row"><div><label>Matière</label><input name="matiere" required placeholder="Ex. : Mathématiques"></div><div><label>Enseignant</label><select name="enseignant" id="emploi-enseignant"><option value="">Non attribué</option></select></div></div>
+<div class="row"><div><label>Heure de début</label><input name="debut" type="time" required value="08:00"></div><div><label>Heure de fin</label><input name="fin" type="time" required value="09:00"></div></div>
+<label>Salle (facultatif)</label><input name="salle" placeholder="Ex. : Salle 2">
+<button class="primary" type="submit">Ajouter au planning</button></form></div>
+<div class="card"><h2>Consulter les emplois du temps</h2><label>Filtrer par classe</label><select id="filtre-emploi"></select><div id="liste-emplois" class="list" style="margin-top:12px"></div><button class="secondary no-print" type="button" onclick="imprimerEmploi()">Imprimer l'emploi du temps affiché</button></div>
+</section>
+<section id="administratif" class="panel">
+<div class="card"><h2>Dossier administratif de l’élève</h2><p class="note">Complétez les informations d’inscription et cochez uniquement les pièces effectivement reçues.</p>
+<form id="form-admin">
+<label>Élève</label><select name="eleve" id="admin-eleve" required></select>
+<div class="row"><div><label>Opération</label><select name="operation"><option>Inscription</option><option>Réinscription</option></select></div><div><label>Date d’inscription</label><input name="dateInscription" type="date" required></div></div>
+<div class="row"><div><label>Établissement précédent</label><input name="ancienEtablissement" placeholder="Facultatif"></div><div><label>Année scolaire</label><input name="annee" value="2026-2027" required></div></div>
+<label>Pièces fournies</label>
+<div class="row"><label><input type="checkbox" name="acteNaissance" value="Oui" style="width:auto"> Acte de naissance</label><label><input type="checkbox" name="certificat" value="Oui" style="width:auto"> Certificat de scolarité</label></div>
+<div class="row"><label><input type="checkbox" name="bulletin" value="Oui" style="width:auto"> Dernier bulletin</label><label><input type="checkbox" name="photos" value="Oui" style="width:auto"> Photos d’identité</label></div>
+<div class="row"><label><input type="checkbox" name="carnet" value="Oui" style="width:auto"> Carnet / dossier médical</label><label><input type="checkbox" name="autresPieces" value="Oui" style="width:auto"> Autres pièces</label></div>
+<label>Observations</label><textarea name="observations" rows="2" placeholder="Informations complémentaires"></textarea>
+<button class="primary" type="submit">Enregistrer le dossier administratif</button></form></div>
+<div class="card"><h2>Transfert ou départ d’un élève</h2><form id="form-mouvement">
+<label>Élève</label><select name="eleve" id="mouvement-eleve" required></select>
+<div class="row"><div><label>Type de mouvement</label><select name="type"><option>Transfert</option><option>Départ définitif</option></select></div><div><label>Date</label><input name="date" type="date" required></div></div>
+<label>Établissement de destination (si connu)</label><input name="destination">
+<label>Motif / observation</label><textarea name="motif" rows="2"></textarea>
+<button class="primary" type="submit">Enregistrer le mouvement</button></form></div>
+<div class="card"><h2>Dossiers administratifs enregistrés</h2><div id="liste-admin" class="list"></div></div>
+<div class="card"><h2>Historique des transferts et départs</h2><div id="liste-mouvements" class="list"></div></div>
+<div class="card"><h2>Listes officielles par classe</h2><label>Classe à éditer</label><select id="liste-officielle-classe"></select><div id="apercu-liste-officielle"></div><button class="primary" type="button" onclick="imprimerListeOfficielle()">Imprimer la liste de classe</button></div>
+</section>
+<section id="preinscriptions" class="panel">
+<div class="card"><h2>Préinscriptions et réinscriptions – Année 2027–2028</h2><p class="note">Les demandes enregistrées ici sont séparées des élèves actifs de l'année 2026–2027. Une admission confirmée devra être reportée dans le registre des élèves au moment de la rentrée.</p>
+<form id="form-preinscription"><div class="row"><div><label>Type de dossier</label><select name="type"><option>Nouvelle inscription</option><option>Réinscription</option></select></div><div><label>Année scolaire</label><input name="annee" value="2027-2028" readonly></div></div>
+<div class="row"><div><label>Nom</label><input name="nom" required></div><div><label>Prénom(s)</label><input name="prenom" required></div></div>
+<div class="row"><div><label>Sexe</label><select name="sexe"><option>F</option><option>M</option></select></div><div><label>Date de naissance</label><input name="naissance" type="date"></div></div>
+<div class="row"><div><label>Classe demandée</label><input name="classe" required placeholder="Ex. : 6e A, CM2"></div><div><label>Établissement précédent</label><input name="ancienEtablissement"></div></div>
+<div class="row"><div><label>Parent / tuteur</label><input name="parent" required></div><div><label>Téléphone du parent</label><input name="telephone" required inputmode="tel"></div></div>
+<div class="row"><div><label>Frais prévisionnels (FCFA)</label><input name="frais" type="number" min="0" value="0" required></div><div><label>Montant versé (FCFA)</label><input name="verse" type="number" min="0" value="0" required></div></div>
+<div class="row"><div><label>Date de demande</label><input name="date" type="date" required></div><div><label>Statut</label><select name="statut"><option>En attente</option><option>Complet</option><option>À compléter</option><option>Confirmé</option><option>Annulé</option></select></div></div>
+<label>Observations</label><textarea name="observations" rows="2"></textarea><button class="primary" type="submit">Enregistrer le dossier 2027–2028</button></form></div>
+<div class="card"><h2>Capacité d'accueil prévisionnelle par classe</h2><form id="form-capacite"><div class="row"><div><label>Classe</label><input name="classe" required placeholder="Ex. : 6e A"></div><div><label>Nombre de places</label><input name="places" type="number" min="1" required></div></div><button class="secondary" type="submit">Enregistrer la capacité</button></form><div id="liste-capacites" class="list"></div></div>
+<div class="card"><h2>Tableau de suivi des admissions</h2><div class="grid"><div class="stat"><b id="pre-total">0</b><span>Dossiers</span></div><div class="stat"><b id="pre-nouveaux">0</b><span>Nouvelles inscriptions</span></div><div class="stat"><b id="pre-reinscriptions">0</b><span>Réinscriptions</span></div><div class="stat"><b id="pre-verse">0 F</b><span>Montants versés</span></div></div>
+<div class="row"><div><label>Filtrer par classe</label><input id="pre-filtre-classe" placeholder="Classe"></div><div><label>Filtrer par statut</label><select id="pre-filtre-statut"><option value="">Tous</option><option>En attente</option><option>Complet</option><option>À compléter</option><option>Confirmé</option><option>Annulé</option></select></div></div><div id="liste-preinscriptions" class="list" style="margin-top:12px"></div><button class="secondary" type="button" onclick="imprimerAdmissions()">Imprimer la liste</button></div></section>
+<section id="communication" class="panel">
+<div class="card"><h2>Contacts des parents et tuteurs</h2><p class="note">Les coordonnées sont reprises des dossiers des élèves. Vous pouvez les compléter ou les corriger ici.</p>
+<label>Choisir un élève</label><select id="contact-eleve"><option value="">Choisir un élève</option></select>
+<div id="contact-details" class="profile-block"><p class="empty">Sélectionnez un élève pour consulter ou modifier les coordonnées du parent / tuteur.</p></div>
+</div>
+<div class="card"><h2>Préparer un message au parent</h2><p class="note">Le message peut être préparé pour WhatsApp. L'application ne l'envoie pas automatiquement.</p>
+<form id="form-message">
+<label>Élève concerné</label><select name="eleve" id="message-eleve" required><option value="">Choisir un élève</option></select>
+<div class="row"><div><label>Objet</label><select name="objet"><option>Information générale</option><option>Absence</option><option>Retard</option><option>Retard de paiement</option><option>Réunion des parents</option><option>Convocation</option><option>Félicitations</option><option>Autre</option></select></div><div><label>Canal prévu</label><select name="canal"><option>WhatsApp</option><option>Appel téléphonique</option><option>SMS</option><option>Remise en main propre</option></select></div></div>
+<label>Message / compte rendu</label><textarea name="message" rows="3" required placeholder="Écrivez le message à communiquer au parent…"></textarea>
+<div class="row"><div><label>Date</label><input name="date" type="date" required></div><div><label>Statut</label><select name="statut"><option>À contacter</option><option>Contact effectué</option><option>En attente de réponse</option><option>Réponse reçue</option></select></div></div>
+<button class="primary" type="submit">Enregistrer dans l'historique</button>
+</form></div>
+<div class="card"><h2>Alertes de suivi à traiter</h2><p class="note">Ces alertes sont calculées à partir des absences et soldes déjà enregistrés. Elles ne constituent pas des notifications envoyées aux parents.</p><div id="alertes-parents" class="list"></div></div>
+<div class="card"><h2>Historique des échanges avec les parents</h2><div id="historique-parents" class="list"></div></div>
+</section>
+<section id="espaceParents" class="panel">
+<div class="card"><h2>Accès parents – gestion des codes</h2><p class="note">Créez un code de consultation pour chaque famille. Le code permet d'afficher un relevé en lecture seule sur cet appareil. Il ne donne pas accès à la gestion interne.</p>
+<form id="form-code-parent"><label>Élève</label><select name="eleve" id="parent-code-eleve" required></select><div class="row"><div><label>Code parent (6 chiffres)</label><input name="code" id="parent-code-value" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required></div><div style="display:flex;align-items:end"><button class="secondary" type="button" id="generer-code-parent">Générer un code</button></div></div><button class="primary" type="submit">Enregistrer le code parent</button></form><div id="liste-codes-parents" class="list"></div></div>
+<div class="card"><h2>Consultation du parent</h2><p class="note">Saisissez le code communiqué par l'école pour consulter le relevé de l'élève.</p><form id="form-acces-parent"><label>Code de consultation</label><input id="parent-login-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="6 chiffres"><button class="primary" type="submit">Consulter le dossier</button></form><div id="parent-portal-result"></div></div>
+<div class="card"><h3>Limite de cette version</h3><p class="note">L'application fonctionne sans serveur et conserve ses données dans le navigateur. L'espace parent est donc consultable uniquement sur l'appareil où les données et le code sont enregistrés. Pour un accès depuis les téléphones des parents, il faudra héberger l'application avec une base de données et une authentification en ligne sécurisée.</p></div>
+</section>
+<section id="comptabilite" class="panel">
+<div class="card"><h2>Comptabilité générale – Journal de caisse</h2><p class="note">Les paiements scolaires et les salaires déjà saisis sont intégrés automatiquement. N'enregistrez ici que les autres recettes et dépenses afin d'éviter les doublons.</p>
+<div class="row"><div><label>Mois à consulter</label><input type="month" id="compta-mois"></div><div><label>Année du bilan</label><input type="number" id="compta-annee" min="2000" max="2100"></div></div>
+<div class="grid" style="margin-top:12px"><div class="stat"><b id="compta-recettes-mois">0 F</b><span>Recettes du mois</span></div><div class="stat"><b id="compta-depenses-mois">0 F</b><span>Dépenses du mois</span></div><div class="stat"><b id="compta-solde-mois">0 F</b><span>Solde du mois</span></div></div>
+<div class="grid" style="margin-top:10px"><div class="stat"><b id="compta-recettes-annee">0 F</b><span>Recettes de l'année</span></div><div class="stat"><b id="compta-depenses-annee">0 F</b><span>Dépenses de l'année</span></div><div class="stat"><b id="compta-solde-annee">0 F</b><span>Solde de l'année</span></div></div></div>
+<div class="card"><h2>Enregistrer une recette ou une dépense</h2><form id="form-compta">
+<div class="row"><div><label>Type d'opération</label><select name="type" required><option value="recette">Recette</option><option value="depense">Dépense</option></select></div><div><label>Catégorie</label><select name="categorie" required><option>Autre recette</option><option>Location / loyer</option><option>Fournitures scolaires</option><option>Eau</option><option>Électricité</option><option>Transport</option><option>Entretien / réparation</option><option>Communication</option><option>Matériel pédagogique</option><option>Impôts et taxes</option><option>Autre dépense</option></select></div></div>
+<div class="row"><div><label>Montant (FCFA)</label><input name="montant" type="number" min="1" step="1" required></div><div><label>Date</label><input name="date" type="date" required></div></div>
+<div class="row"><div><label>Mode de règlement</label><select name="mode"><option>Espèces</option><option>Mobile money</option><option>Virement bancaire</option><option>Chèque</option><option>Autre</option></select></div><div><label>Référence / numéro de pièce</label><input name="reference" placeholder="Facultatif"></div></div>
+<label>Libellé / observation</label><input name="libelle" required placeholder="Ex. achat de craies, réparation…">
+<button class="primary" type="submit">Enregistrer l'opération</button></form></div>
+<div class="card"><h2>Journal des opérations</h2><div class="row"><div><label>Filtrer le journal</label><select id="compta-filtre"><option value="tous">Toutes les opérations</option><option value="recette">Recettes</option><option value="depense">Dépenses</option></select></div><div style="display:flex;align-items:end;gap:8px"><button class="secondary" type="button" onclick="imprimerJournalCompta()">Imprimer le journal</button></div></div><div id="journal-compta" class="list" style="margin-top:12px"></div></div>
+</section>
+<section id="stocks" class="panel">
+<div class="card"><h2>Gestion des stocks et fournitures</h2><p class="note">Suivez les fournitures, les entrées, les sorties et les quantités disponibles. Les mouvements de stock ne sont pas automatiquement ajoutés à la comptabilité : enregistrez la dépense dans le journal comptable pour conserver une trace financière, sans double comptabilisation automatique.</p>
+<div class="grid"><div class="stat"><b id="stock-nb">0</b><span>Articles suivis</span></div><div class="stat"><b id="stock-total">0</b><span>Quantité totale disponible</span></div><div class="stat"><b id="stock-alertes">0</b><span>Articles en stock faible</span></div></div></div>
+<div class="card"><h2>Ajouter un article au stock</h2><form id="form-stock-article">
+<label>Désignation de l'article</label><input name="nom" required placeholder="Ex. : Cahiers, craies, rames de papier…">
+<div class="row"><div><label>Catégorie</label><select name="categorie"><option>Fournitures scolaires</option><option>Matériel pédagogique</option><option>Produits d'entretien</option><option>Matériel informatique</option><option>Mobilier</option><option>Autre</option></select></div><div><label>Unité</label><select name="unite"><option>Unité</option><option>Paquet</option><option>Carton</option><option>Rame</option><option>Boîte</option><option>Litres</option><option>Sac</option><option>Autre</option></select></div></div>
+<div class="row"><div><label>Quantité initiale</label><input name="initial" type="number" min="0" step="0.01" value="0" required></div><div><label>Seuil d'alerte (stock minimum)</label><input name="minimum" type="number" min="0" step="0.01" value="5" required></div></div>
+<div class="row"><div><label>Fournisseur (facultatif)</label><input name="fournisseur" placeholder="Nom du fournisseur"></div><div><label>Emplacement (facultatif)</label><input name="emplacement" placeholder="Magasin, bureau…"></div></div>
+<button class="primary" type="submit">Enregistrer l'article</button></form></div>
+<div class="card"><h2>Enregistrer une entrée ou une sortie</h2><form id="form-stock-mouvement">
+<div class="row"><div><label>Article</label><select name="article" id="stock-article-select" required><option value="">Choisir un article</option></select></div><div><label>Type de mouvement</label><select name="type"><option value="entree">Entrée en stock</option><option value="sortie">Sortie de stock</option></select></div></div>
+<div class="row"><div><label>Quantité</label><input name="quantite" type="number" min="0.01" step="0.01" required></div><div><label>Date</label><input name="date" type="date" required></div></div>
+<div class="row"><div><label>Motif</label><select name="motif"><option>Achat / approvisionnement</option><option>Distribution aux élèves</option><option>Utilisation administrative</option><option>Don / réception</option><option>Perte / casse</option><option>Inventaire / ajustement</option><option>Autre</option></select></div><div><label>Référence / fournisseur</label><input name="reference" placeholder="Facture, bon, fournisseur…"></div></div>
+<label>Observation (facultatif)</label><input name="observation" placeholder="Précisions sur le mouvement">
+<button class="primary" type="submit">Enregistrer le mouvement</button></form></div>
+<div class="card"><h2>État des stocks disponibles</h2><div class="row"><div><label>Filtrer par catégorie</label><select id="stock-filtre"><option value="">Toutes les catégories</option><option>Fournitures scolaires</option><option>Matériel pédagogique</option><option>Produits d'entretien</option><option>Matériel informatique</option><option>Mobilier</option><option>Autre</option></select></div><div style="display:flex;align-items:end"><button class="secondary" type="button" onclick="imprimerEtatStock()">Imprimer l'état des stocks</button></div></div><div id="liste-stock" class="list" style="margin-top:12px"></div></div>
+<div class="card"><h2>Alertes de stock faible</h2><div id="alertes-stock" class="list"></div></div>
+<div class="card"><h2>Historique des mouvements</h2><div id="historique-stock" class="list"></div></div>
+</section>
+<section id="examens" class="panel">
+<div class="card"><h2>Organisation des examens et compositions</h2><p class="note">Créez une session d'examen ou de composition, puis programmez les épreuves et les salles.</p>
+<form id="form-examen">
+<div class="row"><div><label>Nom de la session</label><input name="nom" required placeholder="Composition du 1er trimestre"></div><div><label>Type</label><select name="type"><option>Composition trimestrielle</option><option>Examen blanc</option><option>Examen final</option><option>Concours</option><option>Évaluation</option></select></div></div>
+<div class="row"><div><label>Classe</label><select name="classe" id="exam-classe" required></select></div><div><label>Date de début</label><input type="date" name="date" required></div></div>
+<div class="row"><div><label>Lieu / salle principale</label><input name="salle" placeholder="Salle 1"></div><div><label>Responsable / surveillant général</label><input name="responsable" placeholder="Nom du responsable"></div></div>
+<button class="primary" type="submit">Créer la session</button></form></div>
+<div class="card"><h2>Programmer une épreuve</h2>
+<form id="form-epreuve"><label>Session</label><select name="examen" id="epreuve-session" required></select>
+<div class="row"><div><label>Matière</label><input name="matiere" required placeholder="Français"></div><div><label>Date de l'épreuve</label><input type="date" name="date" required></div></div>
+<div class="row"><div><label>Heure de début</label><input type="time" name="debut" required></div><div><label>Heure de fin</label><input type="time" name="fin" required></div></div>
+<div class="row"><div><label>Salle</label><input name="salle" placeholder="Salle 2"></div><div><label>Surveillant</label><input name="surveillant" placeholder="Nom du surveillant"></div></div>
+<div class="row"><div><label>Note maximale</label><input type="number" name="maximum" min="1" step="0.5" value="20" required></div><div><label>Coefficient</label><input type="number" name="coefficient" min="0.1" step="0.1" value="1" required></div></div>
+<button class="primary" type="submit">Ajouter l'épreuve</button></form></div>
+<div class="card"><h2>Saisir les résultats</h2>
+<form id="form-resultat"><label>Session</label><select name="examen" id="resultat-session" required></select>
+<div class="row"><div><label>Épreuve / matière</label><select name="epreuve" id="resultat-epreuve" required></select></div><div><label>Élève candidat</label><select name="eleve" id="resultat-eleve" required></select></div></div>
+<div class="row"><div><label>Note obtenue</label><input type="number" name="note" min="0" step="0.25" required></div><div><label>Observation (facultatif)</label><input name="observation" placeholder="Absent, dispensé, etc."></div></div>
+<button class="primary" type="submit">Enregistrer le résultat</button></form><p class="note" id="resultat-info">Choisissez une session et une épreuve pour commencer.</p></div>
+<div class="card"><h2>Sessions et calendrier des épreuves</h2><div id="liste-examens" class="list"></div></div>
+<div class="card"><h2>Classement et procès-verbal</h2><div class="row"><div><label>Session à consulter</label><select id="pv-session"></select></div><div style="display:flex;align-items:end"><button type="button" class="secondary" onclick="imprimerPVExamens()">Imprimer le procès-verbal</button></div></div><div id="pv-examens" style="overflow-x:auto;margin-top:12px"></div></div>
+</section>
+<section id="bibliotheque" class="panel">
+<div class="card"><h2>Ajouter un livre au catalogue</h2>
+<form id="form-livre">
+<div class="row"><div><label>Titre du livre</label><input name="titre" required></div><div><label>Auteur</label><input name="auteur"></div></div>
+<div class="row"><div><label>Catégorie / matière</label><input name="categorie" placeholder="Français, Mathématiques…"></div><div><label>Code / ISBN (facultatif)</label><input name="code"></div></div>
+<div class="row"><div><label>Nombre d'exemplaires</label><input name="quantite" type="number" min="1" value="1" required></div><div><label>Rayon / emplacement</label><input name="emplacement" placeholder="Rayon A"></div></div>
+<button class="primary" type="submit">Enregistrer le livre</button></form></div>
+<div class="card"><h2>Catalogue et disponibilité</h2><input id="recherche-livre" placeholder="Rechercher un titre, auteur ou matière…"><div id="liste-livres" class="list"></div></div>
+<div class="card"><h2>Enregistrer un emprunt</h2><form id="form-emprunt">
+<label>Livre</label><select name="livre" id="emprunt-livre" required></select>
+<div class="row"><div><label>Élève emprunteur (facultatif)</label><select name="eleve" id="emprunt-eleve"><option value="">Autre emprunteur</option></select></div><div><label>Nom de l'autre emprunteur</label><input name="emprunteur" placeholder="Enseignant ou personnel"></div></div>
+<div class="row"><div><label>Date d'emprunt</label><input name="date" type="date" required></div><div><label>Date de retour prévue</label><input name="retourPrevu" type="date" required></div></div>
+<button class="primary" type="submit">Enregistrer l'emprunt</button></form><p class="note">Un exemplaire disponible est automatiquement réservé à chaque emprunt. Le retour le remet en disponibilité.</p></div>
+<div class="card"><h2>Suivi des emprunts</h2><div class="grid"><div class="stat"><b id="bib-en-cours">0</b><span>Emprunts en cours</span></div><div class="stat"><b id="bib-retard">0</b><span>Retours en retard</span></div><div class="stat"><b id="bib-dispo">0</b><span>Exemplaires disponibles</span></div></div><div id="liste-emprunts" class="list"></div></div>
+<div class="card"><h2>Historique des retours</h2><div id="historique-retours" class="list"></div><button class="secondary" type="button" onclick="imprimerBibliotheque()">Imprimer l'état de la bibliothèque</button></div>
+</section>
+<section id="transport" class="panel">
+<div class="card"><h2>Enregistrer un véhicule</h2><form id="form-vehicule">
+<div class="row"><div><label>Nom / type du véhicule</label><input name="nom" required placeholder="Bus scolaire 1"></div><div><label>Immatriculation</label><input name="immatriculation" required placeholder="Ex. 1234 AB 5"></div></div>
+<div class="row"><div><label>Capacité (places)</label><input name="capacite" type="number" min="1" step="1" required></div><div><label>Chauffeur</label><input name="chauffeur" required></div></div>
+<div class="row"><div><label>Téléphone du chauffeur</label><input name="telephone"></div><div><label>Accompagnateur</label><input name="accompagnateur"></div></div>
+<button class="primary" type="submit">Enregistrer le véhicule</button></form></div>
+<div class="card"><h2>Créer un circuit / itinéraire</h2><form id="form-circuit">
+<div class="row"><div><label>Nom du circuit</label><input name="nom" required placeholder="Circuit Siafoumou"></div><div><label>Arrêts desservis</label><input name="arrets" required placeholder="Arrêt pharmacie, Le Relais…"></div></div>
+<div class="row"><div><label>Véhicule</label><select name="vehicule" id="transport-vehicule" required></select></div><div><label>Tarif mensuel (FCFA)</label><input name="tarif" type="number" min="0" step="1" required></div></div>
+<button class="primary" type="submit">Enregistrer le circuit</button></form></div>
+<div class="card"><h2>Inscrire un élève au transport</h2><form id="form-inscription-transport">
+<div class="row"><div><label>Élève</label><select name="eleve" id="transport-eleve" required></select></div><div><label>Circuit</label><select name="circuit" id="transport-circuit" required></select></div></div>
+<div class="row"><div><label>Date de début</label><input name="dateDebut" type="date" required></div><div><label>Contact du parent</label><input name="telephoneParent"></div></div>
+<button class="primary" type="submit">Inscrire au transport</button></form></div>
+<div class="card"><h2>Paiement du transport</h2><form id="form-paiement-transport">
+<div class="row"><div><label>Élève inscrit</label><select name="inscription" id="transport-inscription" required></select></div><div><label>Montant payé (FCFA)</label><input name="montant" type="number" min="1" step="1" required></div></div>
+<div class="row"><div><label>Date du paiement</label><input name="date" type="date" required></div><div><label>Mois concerné</label><input name="mois" type="month" required></div></div>
+<button class="primary" type="submit">Enregistrer le paiement</button></form></div>
+<div class="card"><h2>Entretien et dépenses des véhicules</h2><form id="form-entretien">
+<div class="row"><div><label>Véhicule</label><select name="vehicule" id="entretien-vehicule" required></select></div><div><label>Date</label><input name="date" type="date" required></div></div>
+<div class="row"><div><label>Nature de l'intervention</label><input name="motif" required placeholder="Vidange, réparation, carburant…"></div><div><label>Coût (FCFA)</label><input name="cout" type="number" min="0" step="1" required></div></div>
+<button class="primary" type="submit">Enregistrer la dépense</button></form></div>
+<div class="card"><h2>Tableau de bord du transport</h2><div class="grid"><div class="stat"><b id="tr-vehicules">0</b><span>Véhicules</span></div><div class="stat"><b id="tr-inscrits">0</b><span>Élèves inscrits</span></div><div class="stat"><b id="tr-encaisse">0 F</b><span>Transport encaissé</span></div><div class="stat"><b id="tr-entretien">0 F</b><span>Dépenses véhicules</span></div></div>
+<h3>Véhicules et circuits</h3><div id="liste-vehicules" class="list"></div><h3 style="margin-top:16px">Élèves par circuit</h3><div id="liste-inscrits-transport" class="list"></div><h3 style="margin-top:16px">Historique des paiements</h3><div id="liste-paiements-transport" class="list"></div><h3 style="margin-top:16px">Historique des entretiens</h3><div id="liste-entretien-transport" class="list"></div><button class="secondary" type="button" onclick="imprimerTransport()">Imprimer le rapport transport</button></div>
+</section>
+<section id="vieScolaire" class="panel">
+<div class="card"><h2>Tableau de bord – Vie scolaire</h2><div class="grid"><div class="stat"><b id="vs-evenements">0</b><span>Événements à venir</span></div><div class="stat"><b id="vs-devoirs">0</b><span>Devoirs / TD actifs</span></div><div class="stat"><b id="vs-discipline">0</b><span>Faits de suivi enregistrés</span></div><div class="stat"><b id="vs-reunions">0</b><span>Réunions programmées</span></div></div></div>
+<div class="card"><h2>Calendrier scolaire et événements</h2><form id="form-evenement"><div class="row"><div><label>Intitulé</label><input name="titre" required placeholder="Journée culturelle, congé, sortie…"></div><div><label>Type d'événement</label><select name="type"><option>Événement scolaire</option><option>Congé / jour férié</option><option>Sortie pédagogique</option><option>Composition / examen</option><option>Réunion avec les parents</option><option>Autre</option></select></div></div><div class="row"><div><label>Date</label><input name="date" type="date" required></div><div><label>Lieu / classe concernée</label><input name="lieu" placeholder="Établissement / 6e A…"></div></div><label>Description</label><textarea name="description" rows="2" placeholder="Précisions utiles"></textarea><button class="primary" type="submit">Ajouter au calendrier</button></form><div id="liste-evenements" class="list"></div></div>
+<div class="card"><h2>Réunions pédagogiques</h2><form id="form-reunion"><div class="row"><div><label>Objet de la réunion</label><input name="objet" required></div><div><label>Responsable</label><input name="responsable" placeholder="Directeur des études…"></div></div><div class="row"><div><label>Date et heure</label><input name="date" type="datetime-local" required></div><div><label>Lieu</label><input name="lieu" placeholder="Salle des professeurs"></div></div><label>Ordre du jour / observations</label><textarea name="ordreJour" rows="2"></textarea><button class="primary" type="submit">Programmer la réunion</button></form><div id="liste-reunions" class="list"></div></div>
+<div class="card"><h2>Devoirs et travaux dirigés</h2><form id="form-devoir"><div class="row"><div><label>Classe</label><select name="classe" id="vs-classe-devoir" required></select></div><div><label>Matière</label><input name="matiere" required></div></div><div class="row"><div><label>Enseignant</label><select name="enseignant" id="vs-enseignant-devoir"><option value="">Non précisé</option></select></div><div><label>Date de remise</label><input name="dateRemise" type="date" required></div></div><label>Consigne / sujet</label><textarea name="consigne" rows="2" required></textarea><button class="primary" type="submit">Enregistrer le devoir / TD</button></form><div id="liste-devoirs" class="list"></div></div>
+<div class="card"><h2>Suivi disciplinaire : sanctions et récompenses</h2><form id="form-discipline"><div class="row"><div><label>Élève</label><select name="eleve" id="vs-eleve-discipline" required></select></div><div><label>Nature</label><select name="nature"><option>Observation</option><option>Avertissement</option><option>Blâme</option><option>Retenue</option><option>Exclusion temporaire</option><option>Félicitations</option><option>Encouragement</option><option>Tableau d'honneur</option><option>Autre</option></select></div></div><div class="row"><div><label>Date</label><input name="date" type="date" required></div><div><label>Responsable / auteur</label><input name="responsable" placeholder="Surveillant général…"></div></div><label>Motif et observations</label><textarea name="motif" rows="2" required></textarea><button class="primary" type="submit">Enregistrer le suivi</button></form><div id="liste-discipline" class="list"></div></div>
+<div class="card"><h2>Rapports du surveillant général et du directeur des études</h2><form id="form-rapport-vs"><div class="row"><div><label>Type de rapport</label><select name="type"><option>Rapport du surveillant général</option><option>Rapport du directeur des études</option></select></div><div><label>Date</label><input name="date" type="date" required></div></div><div class="row"><div><label>Classe / service concerné</label><input name="cible" placeholder="6e A, collège, lycée…"></div><div><label>Rédacteur</label><input name="redacteur" required></div></div><label>Compte rendu</label><textarea name="contenu" rows="4" required placeholder="Faits constatés, mesures prises, recommandations…"></textarea><button class="primary" type="submit">Enregistrer le rapport</button></form><div id="liste-rapports-vs" class="list"></div><button class="secondary" type="button" onclick="imprimerRapportsVS()">Imprimer les rapports</button></div>
+</section>
+<section id="sauvegarde" class="panel">
+<div class="card"><h2>Sauvegarde et sécurité des données – V20</h2><p class="note">Une copie de sécurité locale est créée automatiquement après les enregistrements. Téléchargez aussi régulièrement une sauvegarde complète et conservez-la hors du téléphone (clé USB, ordinateur ou espace personnel sécurisé).</p>
+<div class="grid"><div class="stat"><b id="backup-status">En attente</b><span>État de la sauvegarde locale</span></div><div class="stat"><b id="backup-count">0</b><span>Copies locales conservées</span></div></div>
+<div class="row" style="margin-top:12px"><button class="primary" id="exporter">Télécharger la sauvegarde complète</button><button class="secondary" type="button" id="backup-now">Créer une copie maintenant</button></div>
+<label>Restaurer une sauvegarde JSON</label><input type="file" id="importer" accept=".json,application/json">
+<p id="etat-import" class="note"></p><h3>Historique des sauvegardes locales</h3><div id="backup-history" class="list"></div></div>
+<div class="card"><h3>Protection des données</h3><p class="note">Évitez de partager les fichiers de sauvegarde : ils peuvent contenir des renseignements personnels sur les élèves et leurs parents. Cette première version ne possède pas encore de comptes utilisateurs, de verrouillage par mot de passe, de bulletins PDF ni de synchronisation en ligne.</p></div>
+</section>
+<section id="utilisateurs" class="panel">
+<div class="card"><h2>Gestion des utilisateurs</h2><p class="note">Réservé au compte Promoteur. Créez un identifiant et un code PIN pour chaque membre du personnel. Ne partagez pas les codes.</p>
+<form id="form-user"><div class="row"><div><label>Nom de l'utilisateur</label><input name="nom" required placeholder="Ex. : Marie N." /></div><div><label>Identifiant unique</label><input name="login" required placeholder="Ex. : comptable" /></div></div>
+<div class="row"><div><label>Code PIN (4 à 8 chiffres)</label><input name="pin" type="password" inputmode="numeric" minlength="4" maxlength="8" pattern="[0-9]{4,8}" required /></div><div><label>Fonction / profil</label><select name="role"><option value="dg">Directeur général</option><option value="etudes">Directeur des études</option><option value="raf">Comptable / RAF</option><option value="caisse">Caissière</option><option value="surveillance">Surveillant général</option></select></div></div><button class="primary" type="submit">Créer le compte</button></form>
+<div id="liste-utilisateurs" class="list" style="margin-top:14px"></div></div>
+<div class="card"><h3>Compte connecté</h3><p id="session-info" class="note"></p><button class="secondary" type="button" id="btn-logout">Fermer la session</button></div>
+<div class="card"><p class="note"><b>Limite importante :</b> cette V18 est une protection locale de l’interface, sur un seul appareil et un seul navigateur. Les codes et données sont stockés localement. Ce n’est pas une sécurité informatique forte : une personne ayant accès au fichier ou aux outils du navigateur peut contourner le verrouillage. Pour une sécurité réelle multi-utilisateurs, il faudra une application avec serveur, comptes authentifiés et sauvegardes centralisées.</p></div>
+</section>
+<section id="controle" class="panel">
+<div class="card"><h2>Journal des opérations</h2><p class="note">Historique local des créations, modifications et suppressions détectées dans les modules. Les anciennes opérations antérieures à la V20 ne peuvent pas être reconstituées.</p>
+<div class="row"><div><label>Filtrer par date</label><input type="date" id="audit-date"></div><div><label>Filtrer par utilisateur</label><select id="audit-user"><option value="">Tous les utilisateurs</option></select></div></div>
+<div id="liste-audit" class="list" style="margin-top:12px"></div><button class="secondary" type="button" onclick="imprimerJournal()">Imprimer le journal</button></div>
+<div class="card"><h2>Rapport quotidien de caisse</h2><label>Date du rapport</label><input type="date" id="caisse-date"><div class="grid" style="margin-top:12px"><div class="stat"><b id="caisse-entrees">0 F</b><span>Entrées du jour</span></div><div class="stat"><b id="caisse-sorties">0 F</b><span>Sorties du jour</span></div><div class="stat"><b id="caisse-solde">0 F</b><span>Solde net du jour</span></div></div><div id="caisse-detail" class="list" style="margin-top:12px"></div><button class="secondary" type="button" onclick="imprimerCaisse()">Imprimer le rapport de caisse</button></div>
+<div class="card"><h3>Alertes et limites</h3><p class="note">Le journal repose sur les enregistrements effectués dans cette version et ce navigateur. Il n'est pas infalsifiable : une personne ayant accès au stockage local peut le modifier. Il ne remplace pas une comptabilité certifiée ni un système serveur.</p></div>
+</section>
+<footer>MICHEL ENSEIGNE • Gestion scolaire V25 • Sauvegarde locale • Données conservées localement</footer>
+</main>
+<script>
+const KEY='michelEnseigneGestion2026';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"eleves":[],"paiements":[],"presences":[],"notes":[]}');
+db.echeanciers=Array.isArray(db.echeanciers)?db.echeanciers:[]; db.objectifsRecouvrement=Array.isArray(db.objectifsRecouvrement)?db.objectifsRecouvrement:[]; db.preinscriptions=Array.isArray(db.preinscriptions)?db.preinscriptions:[]; db.capacitesAdmissions=Array.isArray(db.capacitesAdmissions)?db.capacitesAdmissions:[]; db.codesParents=Array.isArray(db.codesParents)?db.codesParents:[]; db.evaluationsPersonnel=Array.isArray(db.evaluationsPersonnel)?db.evaluationsPersonnel:[]; db.suivisPedagogiques=Array.isArray(db.suivisPedagogiques)?db.suivisPedagogiques:[]; db.stockArticles=Array.isArray(db.stockArticles)?db.stockArticles:[]; db.stockMouvements=Array.isArray(db.stockMouvements)?db.stockMouvements:[]; db.personnel=Array.isArray(db.personnel)?db.personnel:[]; db.salaires=Array.isArray(db.salaires)?db.salaires:[]; db.classes=Array.isArray(db.classes)?db.classes:[]; db.emploisTemps=Array.isArray(db.emploisTemps)?db.emploisTemps:[]; db.dossiersAdmin=Array.isArray(db.dossiersAdmin)?db.dossiersAdmin:[]; db.mouvements=Array.isArray(db.mouvements)?db.mouvements:[]; db.communications=Array.isArray(db.communications)?db.communications:[]; db.comptabilite=Array.isArray(db.comptabilite)?db.comptabilite:[]; db.examens=Array.isArray(db.examens)?db.examens:[]; db.epreuves=Array.isArray(db.epreuves)?db.epreuves:[]; db.resultatsExamens=Array.isArray(db.resultatsExamens)?db.resultatsExamens:[]; db.bibliotheque=Array.isArray(db.bibliotheque)?db.bibliotheque:[]; db.emprunts=Array.isArray(db.emprunts)?db.emprunts:[]; db.vehicules=Array.isArray(db.vehicules)?db.vehicules:[]; db.circuitsTransport=Array.isArray(db.circuitsTransport)?db.circuitsTransport:[]; db.inscriptionsTransport=Array.isArray(db.inscriptionsTransport)?db.inscriptionsTransport:[]; db.paiementsTransport=Array.isArray(db.paiementsTransport)?db.paiementsTransport:[]; db.entretiensTransport=Array.isArray(db.entretiensTransport)?db.entretiensTransport:[]; db.evenementsVS=Array.isArray(db.evenementsVS)?db.evenementsVS:[]; db.reunionsVS=Array.isArray(db.reunionsVS)?db.reunionsVS:[]; db.devoirsVS=Array.isArray(db.devoirsVS)?db.devoirsVS:[]; db.disciplineVS=Array.isArray(db.disciplineVS)?db.disciplineVS:[]; db.rapportsVS=Array.isArray(db.rapportsVS)?db.rapportsVS:[];
+const AUDIT_KEY='michelEnseigneAuditV20';
+let auditLog=JSON.parse(localStorage.getItem(AUDIT_KEY)||'[]');
+let auditSnapshot=JSON.stringify(db);
+const entityNames={eleves:'Élève',paiements:'Paiement scolaire',presences:'Présence',notes:'Note',personnel:'Personnel',salaires:'Paiement de salaire',classes:'Classe',emploisTemps:'Emploi du temps',dossiersAdmin:'Dossier administratif',mouvements:'Mouvement',communications:'Communication',comptabilite:'Opération comptable',stockArticles:'Article de stock',stockMouvements:'Mouvement de stock',examens:'Session d’examen',epreuves:'Épreuve',resultatsExamens:'Résultat d’examen',bibliotheque:'Livre',emprunts:'Emprunt',echeanciers:'Échéance scolaire',objectifsRecouvrement:'Objectif de recouvrement',vehicules:'Véhicule',circuitsTransport:'Circuit de transport',inscriptionsTransport:'Inscription transport',paiementsTransport:'Paiement transport',entretiensTransport:'Entretien véhicule',evenementsVS:'Événement scolaire',reunionsVS:'Réunion pédagogique',devoirsVS:'Devoir',disciplineVS:'Fait disciplinaire / mérite',rapportsVS:'Rapport de vie scolaire'};
+function auditLabel(type,obj){return obj.nomComplet||[obj.nom,obj.prenom].filter(Boolean).join(' ')||obj.libelle||obj.motif||obj.titre||obj.matiere||obj.reference||obj.type||obj.classe||obj.id||'';}
+function pushAudit(action,entity,detail){auditLog.unshift({id:'a'+Date.now()+Math.random().toString(36).slice(2,6),date:new Date().toISOString(),jour:today(),user:currentUser?currentUser.nom+' ('+(roleNames[currentUser.role]||currentUser.role)+')':'Session non identifiée',action,entity,detail:String(detail||'').slice(0,140)});auditLog=auditLog.slice(0,1500);localStorage.setItem(AUDIT_KEY,JSON.stringify(auditLog));}
+const BACKUP_KEY='michelEnseigneBackupHistoryV20';
+function getBackupHistory(){try{const v=JSON.parse(localStorage.getItem(BACKUP_KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+function makeLocalBackup(){
+ try{
+  const payload={format:'ME_BACKUP_V20',createdAt:new Date().toISOString(),schoolYear:'2026-2027',currency:'FCFA',data:db,users:(typeof users!=='undefined'?users:[]),audit:(typeof auditLog!=='undefined'?auditLog:[])};
+  const history=getBackupHistory();const serialized=JSON.stringify(payload);
+  if(history.length && history[0].data===serialized){updateBackupUI();return;}
+  history.unshift({id:'b'+Date.now(),date:payload.createdAt,bytes:serialized.length,data:serialized});
+  localStorage.setItem(BACKUP_KEY,JSON.stringify(history.slice(0,8)));
+  updateBackupUI();
+ }catch(err){const el=document.getElementById('backup-status');if(el)el.textContent='Espace insuffisant';}
+}
+function updateBackupUI(){
+ const h=getBackupHistory();const status=document.getElementById('backup-status'),count=document.getElementById('backup-count'),list=document.getElementById('backup-history');
+ if(status)status.textContent=h.length?'Copie locale disponible':'Aucune copie';if(count)count.textContent=String(h.length);
+ if(list)list.innerHTML=h.map((x,i)=>`<div class="item"><div><b>Copie ${i+1}</b><small>${new Date(x.date).toLocaleString('fr-FR')} • ${(x.bytes/1024).toFixed(1)} Ko</small></div><button class="secondary" type="button" onclick="downloadLocalBackup('${x.id}')">Télécharger</button></div>`).join('')||'<div class="empty">Aucune sauvegarde locale pour le moment.</div>';
+}
+function downloadLocalBackup(id){const x=getBackupHistory().find(v=>v.id===id);if(!x)return;downloadJson(x.data,'michel-enseigne-copie-'+x.date.slice(0,10)+'.json');}
+function downloadJson(content,name){const blob=new Blob([content],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+const save=()=>{
+ let previous={};try{previous=JSON.parse(auditSnapshot)||{}}catch{}
+ for(const [type,arr] of Object.entries(db)){if(!Array.isArray(arr))continue;const before=Array.isArray(previous[type])?previous[type]:[];const oldMap=new Map(before.filter(x=>x&&x.id).map(x=>[String(x.id),x]));const newMap=new Map(arr.filter(x=>x&&x.id).map(x=>[String(x.id),x]));
+ for(const [k,obj] of newMap){const old=oldMap.get(k);if(!old)pushAudit('CRÉATION',entityNames[type]||type,auditLabel(type,obj));else if(JSON.stringify(old)!==JSON.stringify(obj))pushAudit('MODIFICATION',entityNames[type]||type,auditLabel(type,obj));}
+ for(const [k,obj] of oldMap){if(!newMap.has(k))pushAudit('SUPPRESSION',entityNames[type]||type,auditLabel(type,obj));}}
+ localStorage.setItem(KEY,JSON.stringify(db));auditSnapshot=JSON.stringify(db);makeLocalBackup();render();if(typeof renderControl==='function')renderControl();
+};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString('fr-FR')+' F';
+const today=()=>new Date().toISOString().slice(0,10);
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');if(b.dataset.tab==='preinscriptions')renderAdmissions();}));
+function student(id){return db.eleves.find(x=>x.id===id)}
+
+function renderDirection(){
+ const monthEl=document.getElementById('dir-mois');if(!monthEl)return;
+ const month=monthEl.value||today().slice(0,7);if(!monthEl.value)monthEl.value=month;
+ const fmt=n=>money(n);
+ const totalEleves=db.eleves.length;
+ const attendu=db.eleves.reduce((a,e)=>a+Number(e.frais||0),0);
+ const encaisse=db.paiements.reduce((a,p)=>a+Number(p.montant||0),0);
+ const taux=attendu>0?encaisse/attendu*100:0;
+ const ops=[];
+ db.paiements.filter(x=>String(x.date||'').slice(0,7)===month).forEach(x=>ops.push({type:'recette',montant:Number(x.montant||0)}));
+ db.salaires.filter(x=>String(x.date||'').slice(0,7)===month).forEach(x=>ops.push({type:'depense',montant:Number(x.montant||0)}));
+ db.comptabilite.filter(x=>String(x.date||'').slice(0,7)===month).forEach(x=>ops.push({type:x.type,montant:Number(x.montant||0)}));
+ const recettes=ops.filter(x=>x.type==='recette').reduce((a,x)=>a+x.montant,0);
+ const depenses=ops.filter(x=>x.type==='depense').reduce((a,x)=>a+x.montant,0);
+ const salairesDus=db.personnel.reduce((a,t)=>a+Number(t.salaire||0),0);
+ const salairesPayes=db.salaires.filter(x=>x.mois===month).reduce((a,x)=>a+Number(x.montant||0),0);
+ const resteSalaires=db.personnel.reduce((a,t)=>a+Math.max(0,Number(t.salaire||0)-db.salaires.filter(x=>x.personnel===t.id&&x.mois===month).reduce((b,x)=>b+Number(x.montant||0),0)),0);
+ const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+ set('dir-eleves',totalEleves);set('dir-attendu',fmt(attendu));set('dir-encaisse',fmt(encaisse));set('dir-taux',taux.toFixed(1).replace('.',',')+' %');
+ set('dir-recettes',fmt(recettes));set('dir-depenses',fmt(depenses));set('dir-solde',fmt(recettes-depenses));set('dir-salaires',fmt(resteSalaires));
+ const cycle=c=>{const x=String(c||'').toLowerCase();if(x.includes('garderie'))return 'Garderie';if(x.includes('matern'))return 'Maternelle';if(['cp','ce1','ce2','cm1','cm2'].includes(x)||x.includes('primaire'))return 'Primaire';if(['6e','5e','4e','3e'].includes(x)||x.includes('collège')||x.includes('college'))return 'Collège';if(x.includes('2nde')||x.includes('seconde')||x.includes('première')||x.includes('terminale')||x.includes('lycée')||x.includes('lycee'))return 'Lycée';return 'Autres';};
+ const counts={};db.eleves.forEach(e=>{const k=cycle(e.classe);counts[k]=(counts[k]||0)+1;});
+ const order=['Garderie','Maternelle','Primaire','Collège','Lycée','Autres'];
+ document.getElementById('dir-cycles').innerHTML=order.filter(k=>counts[k]).map(k=>`<div class="item"><b>${k}</b><span>${counts[k]} élève(s)</span></div>`).join('')||'<div class="empty">Aucun élève enregistré.</div>';
+ const notes=db.notes.map(n=>Number(n.note)).filter(n=>Number.isFinite(n));
+ set('dir-notes',notes.length);set('dir-moyenne',notes.length?(notes.reduce((a,n)=>a+n,0)/notes.length).toFixed(2).replace('.',','):'—');
+ set('dir-absences',db.presences.filter(p=>String(p.date||'').slice(0,7)===month&&p.statut==='Absent').length);
+ set('dir-discipline',db.disciplineVS.length);
+}
+function imprimerTableauDirection(){
+ renderDirection();
+ const node=document.getElementById('direction-dashboard');const w=window.open('','_blank');
+ if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}
+ w.document.write(`<html lang="fr"><head><meta charset="utf-8"><title>Rapport de direction</title><style>body{font:14px Arial;padding:24px;color:#172338}h2,h3{text-align:left;color:#102b52}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{border:1px solid #ccd5e1;padding:12px;margin:5px}.stat b{display:block;font-size:20px}.item{padding:8px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between}.note{font-size:11px;color:#555}button,input{display:none}</style></head><body><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h2><h3>RAPPORT DU TABLEAU DE BORD DE DIRECTION – 2026–2027</h3><p>Mois : ${document.getElementById('dir-mois').value}</p>${node.innerHTML}</body></html>`);
+ w.document.close();w.focus();w.print();
+}
+document.getElementById('dir-mois')?.addEventListener('change',renderDirection);
+
+
+function renderEvaluationsPersonnel(){
+ const formSelect=document.getElementById('eval-personnel');if(!formSelect)return;
+ const old=formSelect.value;formSelect.innerHTML='<option value="">Choisir un membre du personnel</option>'+db.personnel.map(t=>`<option value="${esc(t.id)}">${esc(t.nom)} ${esc(t.prenom)} – ${esc(t.fonction)}</option>`).join('');formSelect.value=old;
+ const filter=document.getElementById('eval-filtre-personnel'),oldFilter=filter.value;filter.innerHTML='<option value="">Tout le personnel</option>'+db.personnel.map(t=>`<option value="${esc(t.id)}">${esc(t.nom)} ${esc(t.prenom)}</option>`).join('');filter.value=oldFilter;
+ const month=document.getElementById('eval-filtre-mois').value,person=filter.value;
+ const rows=db.evaluationsPersonnel.filter(x=>(!month||x.periode===month)&&(!person||x.personnel===person));
+ const avg=x=>(['qualite','assiduite','ponctualite','discipline','equipe'].reduce((a,k)=>a+Number(x[k]||0),0)/5);
+ document.getElementById('eval-total').textContent=db.evaluationsPersonnel.length;
+ const all=db.evaluationsPersonnel;document.getElementById('eval-moyenne').textContent=all.length?(all.reduce((a,x)=>a+avg(x),0)/all.length).toFixed(2).replace('.',',')+'/5':'—';
+ document.getElementById('eval-primes').textContent=all.filter(x=>x.mesure==='Prime à étudier').length;
+ document.getElementById('liste-evaluations-personnel').innerHTML=rows.slice().reverse().map(x=>{const t=db.personnel.find(z=>z.id===x.personnel);return `<div class="item"><div><b>${esc(t?t.nom+' '+t.prenom:'Personnel supprimé')} • ${avg(x).toFixed(2).replace('.',',')}/5</b><small>${esc(x.periode)} • ${esc(t?t.fonction:'')} • Objectifs : ${esc(x.objectifs)} • Évaluateur : ${esc(x.evaluateur)}</small><small>${esc(x.appreciation||'')} • Mesure : ${esc(x.mesure||'Aucune')}</small></div><div class="item-actions"><button class="secondary" type="button" onclick="imprimerEvaluationPersonnel('${x.id}')">Imprimer</button><button class="danger" type="button" onclick="supprimerEvaluationPersonnel('${x.id}')">Supprimer</button></div></div>`}).join('')||'<div class="empty">Aucune évaluation pour ces filtres.</div>';
+}
+function supprimerEvaluationPersonnel(idEval){if(!confirm('Supprimer cette évaluation ?'))return;db.evaluationsPersonnel=db.evaluationsPersonnel.filter(x=>x.id!==idEval);save();}
+function imprimerEvaluationPersonnel(idEval){const x=db.evaluationsPersonnel.find(z=>z.id===idEval);if(!x)return;const t=db.personnel.find(z=>z.id===x.personnel)||{};const moyenne=(['qualite','assiduite','ponctualite','discipline','equipe'].reduce((a,k)=>a+Number(x[k]||0),0)/5).toFixed(2);const w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}w.document.write(`<html lang="fr"><meta charset="utf-8"><title>Évaluation du personnel</title><style>body{font:14px Arial;padding:30px;color:#172338}h2{color:#102b52}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:9px;text-align:left}</style><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h2><h3>FICHE D'ÉVALUATION DU PERSONNEL</h3><p><b>Employé :</b> ${esc(t.nom||'')} ${esc(t.prenom||'')} &nbsp; <b>Fonction :</b> ${esc(t.fonction||'')}</p><p><b>Période :</b> ${esc(x.periode)} &nbsp; <b>Évaluateur :</b> ${esc(x.evaluateur)}</p><table><tr><th>Critère</th><th>Note / 5</th></tr><tr><td>Qualité du travail</td><td>${x.qualite}</td></tr><tr><td>Assiduité</td><td>${x.assiduite}</td></tr><tr><td>Ponctualité</td><td>${x.ponctualite}</td></tr><tr><td>Discipline</td><td>${x.discipline}</td></tr><tr><td>Esprit d'équipe</td><td>${x.equipe}</td></tr></table><p><b>Moyenne :</b> ${moyenne}/5</p><p><b>Objectifs :</b> ${esc(x.objectifs)} – ${esc(x.objectifsDetails||'')}</p><p><b>Appréciation :</b> ${esc(x.appreciation)}</p><p><b>Mesure proposée :</b> ${esc(x.mesure)}</p><p>Signature de l'évaluateur : ____________________ &nbsp; Signature de l'employé : ____________________</p></html>`);w.document.close();w.focus();w.print();}
+
+function renderSuiviPedagogique(){
+ const select=document.getElementById('suivi-eleve');if(!select)return;
+ const old=select.value;select.innerHTML='<option value="">Choisir un élève</option>'+db.eleves.map(e=>`<option value="${esc(e.id)}">${esc(e.nom)} ${esc(e.prenom)} – ${esc(e.classe)}</option>`).join('');select.value=old;
+ const classFilter=document.getElementById('suivi-filtre-classe'),oldClass=classFilter.value;
+ const classes=[...new Set(db.eleves.map(e=>e.classe).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ classFilter.innerHTML='<option value="">Toutes les classes</option>'+classes.map(c=>`<option>${esc(c)}</option>`).join('');classFilter.value=oldClass;
+ const period=document.getElementById('suivi-filtre-periode').value,cls=classFilter.value;
+ const marks=db.notes.filter(n=>{const e=student(n.eleve);return (!period||n.periode===period)&&(!cls||e?.classe===cls)&&Number.isFinite(Number(n.note));});
+ const avg=marks.length?marks.reduce((a,n)=>a+Number(n.note),0)/marks.length:null;
+ const records=db.suivisPedagogiques.filter(x=>{const e=student(x.eleve);return (!period||x.periode===period)&&(!cls||e?.classe===cls);});
+ document.getElementById('ped-eleves').textContent=new Set(records.map(x=>x.eleve)).size;
+ document.getElementById('ped-prioritaires').textContent=records.filter(x=>['Accompagnement nécessaire','Suivi prioritaire'].includes(x.niveau)).length;
+ document.getElementById('ped-moyenne').textContent=avg===null?'—':avg.toFixed(2).replace('.',',')+'/20';
+ document.getElementById('ped-notes').textContent=marks.length;
+ const periods=['1er trimestre','2e trimestre','3e trimestre'];
+ document.getElementById('ped-comparaison').innerHTML='<h3>Comparaison des moyennes trimestrielles</h3>'+periods.map(p=>{const arr=db.notes.filter(n=>n.periode===p&&Number.isFinite(Number(n.note))&&(!cls||student(n.eleve)?.classe===cls));const m=arr.length?arr.reduce((a,n)=>a+Number(n.note),0)/arr.length:null;return `<div class="item"><b>${p}</b><span>${m===null?'Pas encore de notes':m.toFixed(2).replace('.',',')+'/20 ('+arr.length+' note(s))'}</span></div>`}).join('');
+ document.getElementById('ped-alertes').innerHTML=records.length?`<p class="note">${records.length} fiche(s) de suivi correspondent aux filtres.</p>`:'';
+ document.getElementById('liste-suivis-pedagogiques').innerHTML=records.slice().reverse().map(x=>{const e=student(x.eleve)||{};return `<div class="item"><div><b>${esc(e.nom||'Élève')} ${esc(e.prenom||'')} – ${esc(x.niveau)}</b><small>${esc(e.classe||'')} • ${esc(x.periode)} • ${esc(x.date)} • ${esc(x.responsable)}</small><small>${esc(x.difficulte)}${x.matiere?' – '+esc(x.matiere):''}</small><small>Mesures : ${esc(x.mesures)} ${x.recommandation?' • '+esc(x.recommandation):''}</small></div><button class="danger" type="button" onclick="supprimerSuiviPedagogique('${x.id}')">Supprimer</button></div>`}).join('')||'<div class="empty">Aucun suivi enregistré pour ces filtres.</div>';
+ const perStudent={};db.notes.forEach(n=>{const e=student(n.eleve);if(!e||!Number.isFinite(Number(n.note))||!n.periode|| (cls&&e.classe!==cls))return;const k=n.eleve+'|'+n.periode;(perStudent[k]??={eleve:e,periode:n.periode,notes:[]}).notes.push(Number(n.note));});
+ const low=Object.values(perStudent).map(x=>({...x,moy:x.notes.reduce((a,v)=>a+v,0)/x.notes.length})).filter(x=>x.moy<10).sort((a,b)=>a.moy-b.moy);
+ document.getElementById('ped-eleves-difficulte').innerHTML=low.map(x=>`<div class="item"><div><b>${esc(x.eleve.nom)} ${esc(x.eleve.prenom)} – ${x.moy.toFixed(2).replace('.',',')}/20</b><small>${esc(x.eleve.classe)} • ${esc(x.periode)} • ${x.notes.length} note(s)</small></div><button class="secondary" type="button" onclick="document.getElementById('suivi-eleve').value='${x.eleve.id}';document.getElementById('suivi-pedagogique').scrollIntoView({behavior:'smooth'});">Créer un suivi</button></div>`).join('')||'<div class="empty">Aucune moyenne inférieure à 10/20 parmi les notes enregistrées.</div>';
+}
+function supprimerSuiviPedagogique(idSuivi){if(!confirm('Supprimer cette fiche de suivi pédagogique ?'))return;db.suivisPedagogiques=db.suivisPedagogiques.filter(x=>x.id!==idSuivi);save();}
+
+function renderEspaceParents(){
+ const sel=document.getElementById('parent-code-eleve');if(!sel)return;const old=sel.value;
+ sel.innerHTML='<option value="">Choisir un élève</option>'+db.eleves.map(e=>`<option value="${esc(e.id)}">${esc(e.nom)} ${esc(e.prenom)} – ${esc(e.classe)}</option>`).join('');sel.value=old;
+ const box=document.getElementById('liste-codes-parents');box.innerHTML=db.codesParents.map(x=>{const e=student(x.eleve)||{};return `<div class="item"><div><b>${esc(e.nom||'Élève')} ${esc(e.prenom||'')}</b><small>${esc(e.classe||'')} • Parent : ${esc(e.parent||'Non renseigné')} • Code : <b>${esc(x.code)}</b></small></div><button class="danger" type="button" onclick="supprimerCodeParent('${x.id}')">Révoquer</button></div>`}).join('')||'<div class="empty">Aucun code parent créé.</div>';
+}
+function supprimerCodeParent(idCode){if(!confirm('Révoquer ce code de consultation ?'))return;db.codesParents=db.codesParents.filter(x=>x.id!==idCode);save();renderEspaceParents();}
+function afficherDossierParent(code){const access=db.codesParents.find(x=>x.code===code);const box=document.getElementById('parent-portal-result');if(!access){box.innerHTML='<p class="note" style="color:#a52a24">Code incorrect ou révoqué. Veuillez contacter l’administration.</p>';return;}const e=student(access.eleve);if(!e){box.innerHTML='<p class="note">Dossier élève introuvable.</p>';return;}
+ const pays=db.paiements.filter(x=>x.eleve===e.id).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));const total=pays.reduce((a,x)=>a+Number(x.montant||0),0);const balance=Math.max(0,Number(e.frais||0)-total);
+ const notes=db.notes.filter(x=>x.eleve===e.id).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));const pres=db.presences.filter(x=>x.eleve===e.id);const abs=pres.filter(x=>x.statut==='Absent').length,late=pres.filter(x=>x.statut==='Retard').length;
+ const suivis=db.suivisPedagogiques.filter(x=>x.eleve===e.id).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));const comm=db.communications.filter(x=>x.eleve===e.id).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const periods=['1er trimestre','2e trimestre','3e trimestre'];const avgs=periods.map(per=>{const a=notes.filter(n=>n.periode===per&&Number.isFinite(Number(n.note)));return {per,avg:a.length?a.reduce((v,n)=>v+Number(n.note),0)/a.length:null,count:a.length};});
+ box.innerHTML=`<div class="card" id="parent-releve"><h3>COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h3><h2>Relevé de consultation parent</h2><p><b>Élève :</b> ${esc(e.nom)} ${esc(e.prenom)} • <b>Classe :</b> ${esc(e.classe)}</p><p><b>Parent / tuteur :</b> ${esc(e.parent||'Non renseigné')}</p><div class="grid"><div class="stat"><b>${money(total)}</b><span>Total des paiements enregistrés</span></div><div class="stat"><b>${money(balance)}</b><span>Solde indicatif sur frais annuels</span></div><div class="stat"><b>${abs}</b><span>Absences enregistrées</span></div><div class="stat"><b>${late}</b><span>Retards enregistrés</span></div></div><h3>Résultats par trimestre</h3>${avgs.map(a=>`<div class="item"><b>${a.per}</b><span>${a.avg===null?'Aucune note':a.avg.toFixed(2).replace('.',',')+'/20 ('+a.count+' note(s))'}</span></div>`).join('')}<h3>Détail des notes</h3>${notes.map(n=>`<div class="item"><div><b>${esc(n.matiere||'Matière')} – ${esc(n.note)}/20</b><small>${esc(n.periode||'')} • ${esc(n.date||'')}</small></div></div>`).join('')||'<p class="note">Aucune note enregistrée.</p>'}<h3>Historique des paiements</h3>${pays.map(x=>`<div class="item"><div><b>${money(x.montant)}</b><small>${esc(x.date||'')} • ${esc(x.motif||'')}</small></div></div>`).join('')||'<p class="note">Aucun paiement enregistré.</p>'}<h3>Suivi pédagogique et recommandations</h3>${suivis.map(x=>`<div class="item"><div><b>${esc(x.niveau||'Suivi pédagogique')} • ${esc(x.periode||'')}</b><small>${esc(x.difficulte||'')} ${x.matiere?'– '+esc(x.matiere):''}</small><small>${esc(x.mesures||'')} ${x.recommandation?'• '+esc(x.recommandation):''}</small></div></div>`).join('')||'<p class="note">Aucun suivi pédagogique enregistré.</p>'}<h3>Communications de l'école</h3>${comm.map(x=>`<div class="item"><div><b>${esc(x.objet||'Information')}</b><small>${esc(x.date||'')} • ${esc(x.message||'')}</small></div></div>`).join('')||'<p class="note">Aucune communication enregistrée.</p>'}<p class="note">Le solde est indicatif : frais annuels moins paiements scolaires enregistrés. Il ne tient pas compte d'éventuels frais supplémentaires non renseignés.</p></div><button class="primary" type="button" onclick="imprimerReleveParent()">Imprimer le relevé</button>`;
+}
+function imprimerReleveParent(){const el=document.getElementById('parent-releve');if(!el)return;const w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}w.document.write(`<html lang="fr"><meta charset="utf-8"><title>Relevé parent</title><style>body{font:13px Arial;padding:24px;color:#172338}h2,h3{color:#102b52}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat,.item{border:1px solid #ccd5e1;padding:8px;margin:5px}.stat b{display:block;font-size:17px}.item{display:flex;justify-content:space-between}.note{font-size:10px;color:#555}button{display:none}</style>${el.outerHTML}</html>`);w.document.close();w.focus();w.print();}
+
+function renderAdmissions(){
+ const list=document.getElementById('liste-preinscriptions');if(!list)return;
+ const records=db.preinscriptions.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const fc=(document.getElementById('pre-filtre-classe')?.value||'').trim().toLowerCase(),fs=document.getElementById('pre-filtre-statut')?.value||'';
+ const shown=records.filter(x=>(!fc||String(x.classe||'').toLowerCase().includes(fc))&&(!fs||x.statut===fs));
+ const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+ set('pre-total',records.length);set('pre-nouveaux',records.filter(x=>x.type==='Nouvelle inscription').length);set('pre-reinscriptions',records.filter(x=>x.type==='Réinscription').length);set('pre-verse',money(records.reduce((a,x)=>a+Number(x.verse||0),0)));
+ list.innerHTML=shown.map(x=>`<div class="item"><div><b>${esc(x.numero)} – ${esc(x.nom)} ${esc(x.prenom)}</b><small>${esc(x.type)} • ${esc(x.classe)} • ${esc(x.annee)} • ${esc(x.statut)}</small><small>Parent : ${esc(x.parent)} • ${esc(x.telephone)} • Versé : ${money(x.verse)} / ${money(x.frais)}</small><small>${esc(x.date)}</small></div><div class="item-actions"><button class="secondary" type="button" onclick="imprimerDossierAdmission('${x.id}')">Fiche</button><button class="danger" type="button" onclick="supprimerAdmission('${x.id}')">Supprimer</button></div></div>`).join('')||'<div class="empty">Aucun dossier correspondant.</div>';
+ renderCapacites();
+}
+function renderCapacites(){const box=document.getElementById('liste-capacites');if(!box)return;box.innerHTML=db.capacitesAdmissions.map(c=>{const n=db.preinscriptions.filter(x=>String(x.classe).toLowerCase()===c.classe.toLowerCase()&&x.statut!=='Annulé').length;return `<div class="item"><div><b>${esc(c.classe)}</b><small>${n} dossier(s) / ${c.places} place(s) • ${Math.max(0,Number(c.places)-n)} restante(s)</small></div><button class="danger" type="button" onclick="supprimerCapacite('${c.id}')">Supprimer</button></div>`}).join('')||'<div class="empty">Aucune capacité renseignée.</div>';}
+document.getElementById('form-preinscription').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.frais=Number(d.frais||0);d.verse=Number(d.verse||0);if(d.verse>d.frais&&!confirm('Le montant versé dépasse les frais prévisionnels. Confirmer ?'))return;const numero='ME-2728-'+String(db.preinscriptions.length+1).padStart(4,'0');db.preinscriptions.push({...d,id:id(),numero,dateCreation:new Date().toISOString()});e.target.reset();e.target.querySelector('[name=annee]').value='2027-2028';e.target.querySelector('[name=date]').value=today();save();renderAdmissions();renderCapacites();alert('Dossier enregistré : '+numero);});
+document.getElementById('form-capacite').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),name=d.classe.trim(),places=Number(d.places);if(!Number.isInteger(places)||places<1)return alert('Capacité invalide.');const old=db.capacitesAdmissions.find(x=>x.classe.toLowerCase()===name.toLowerCase());if(old)old.places=places;else db.capacitesAdmissions.push({id:id(),classe:name,places});e.target.reset();save();renderCapacites();});
+document.getElementById('pre-filtre-classe').addEventListener('input',renderAdmissions);document.getElementById('pre-filtre-statut').addEventListener('change',renderAdmissions);
+function supprimerAdmission(uid){if(!confirm('Supprimer ce dossier ?'))return;db.preinscriptions=db.preinscriptions.filter(x=>x.id!==uid);save();renderAdmissions();renderCapacites();}
+function supprimerCapacite(uid){if(!confirm('Supprimer cette capacité ?'))return;db.capacitesAdmissions=db.capacitesAdmissions.filter(x=>x.id!==uid);save();renderCapacites();}
+function imprimerDossierAdmission(uid){const x=db.preinscriptions.find(z=>z.id===uid);if(!x)return;const w=window.open('','_blank');if(!w)return alert('Autorisez les fenêtres pop-up.');w.document.write(`<html lang="fr"><meta charset="utf-8"><title>Fiche admission</title><style>body{font:14px Arial;padding:28px;color:#172338}h2{color:#102b52;text-align:center}.line{padding:10px;border-bottom:1px solid #ddd}</style><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h2><h3>FICHE DE ${esc(x.type).toUpperCase()} – 2027–2028</h3>${[['N° dossier',x.numero],['Élève',x.nom+' '+x.prenom],['Sexe',x.sexe],['Naissance',x.naissance],['Classe',x.classe],['Parent',x.parent],['Téléphone',x.telephone],['Frais',money(x.frais)],['Versé',money(x.verse)],['Reste indicatif',money(Math.max(0,x.frais-x.verse))],['Date',x.date],['Statut',x.statut],['Observations',x.observations]].map(a=>`<div class="line"><b>${esc(a[0])} :</b> ${esc(a[1]||'—')}</div>`).join('')}<p style="margin-top:40px">Signature du parent : ____________________ &nbsp; Visa : ____________________</p></html>`);w.document.close();w.print();}
+function imprimerAdmissions(){const rows=db.preinscriptions.map(x=>`<tr><td>${esc(x.numero)}</td><td>${esc(x.nom)} ${esc(x.prenom)}</td><td>${esc(x.type)}</td><td>${esc(x.classe)}</td><td>${esc(x.parent)}</td><td>${esc(x.telephone)}</td><td>${esc(x.statut)}</td><td>${money(x.verse)}</td></tr>`).join('');const w=window.open('','_blank');if(!w)return alert('Autorisez les fenêtres pop-up.');w.document.write(`<html lang="fr"><meta charset="utf-8"><title>Admissions 2027-2028</title><style>body{font:12px Arial;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:6px;text-align:left}h2{text-align:center;color:#102b52}</style><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h2><h3>INSCRIPTIONS ET RÉINSCRIPTIONS – 2027–2028</h3><p>Total : ${db.preinscriptions.length}</p><table><tr><th>N°</th><th>Élève</th><th>Type</th><th>Classe</th><th>Parent</th><th>Téléphone</th><th>Statut</th><th>Versé</th></tr>${rows}</table></html>`);w.document.close();w.print();}
+window.imprimerAdmissions=imprimerAdmissions;window.imprimerDossierAdmission=imprimerDossierAdmission;window.supprimerAdmission=supprimerAdmission;window.supprimerCapacite=supprimerCapacite;
+
+function montantPayeEleve(eleveId){return db.paiements.filter(p=>p.eleve===eleveId).reduce((a,p)=>a+Number(p.montant||0),0);}
+function repartitionEcheances(eleveId){
+ const items=db.echeanciers.filter(x=>x.eleve===eleveId).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ let disponible=montantPayeEleve(eleveId);
+ return items.map(x=>{const montant=Number(x.montant||0),affecte=Math.min(montant,disponible);disponible-=affecte;return {...x,paye:affecte,reste:Math.max(0,montant-affecte)};});
+}
+function renderRecouvrement(){
+ const sel=document.getElementById('recouvrement-eleve');if(!sel)return;
+ const selected=sel.value;sel.innerHTML='<option value="">Choisir un élève</option>'+db.eleves.map(e=>`<option value="${e.id}">${esc(e.nom)} ${esc(e.prenom)} – ${esc(e.classe)}</option>`).join('');sel.value=selected;
+ const monthInput=document.getElementById('objectif-mois');if(!monthInput.value)monthInput.value=today().slice(0,7);const month=monthInput.value;
+ const goal=db.objectifsRecouvrement.find(x=>x.mois===month);const collected=db.paiements.filter(x=>String(x.date||'').slice(0,7)===month).reduce((a,x)=>a+Number(x.montant||0),0);const target=Number(goal?.montant||0);
+ document.getElementById('rec-objectif').textContent=money(target);document.getElementById('rec-encaisse').textContent=money(collected);document.getElementById('rec-progression').textContent=(target?Math.min(999,100*collected/target):0).toFixed(1).replace('.',',')+' %';
+ const expanded=db.eleves.flatMap(e=>repartitionEcheances(e.id).map(x=>({...x,eleveObj:e})));
+ const overdue=expanded.filter(x=>x.reste>0&&x.date<today());
+ document.getElementById('liste-retards').innerHTML=overdue.map(x=>{const e=x.eleveObj;const tel=String(e.telephone||'').replace(/[^0-9]/g,'');const msg=`Bonjour ${e.parent||''}, nous vous rappelons que l’échéance « ${x.libelle} » de ${e.nom} ${e.prenom}, en classe de ${e.classe}, présente un solde de ${money(x.reste)}. Merci de prendre contact avec l’administration du Complexe Scolaire Michel Enseigne. Merci.`;const url=tel?`https://wa.me/${tel}?text=${encodeURIComponent(msg)}`:'';return `<div class="item"><div><b>${esc(e.nom)} ${esc(e.prenom)} – ${esc(e.classe)}</b><small>${esc(x.libelle)} • Échéance : ${esc(x.date)} • Reste : ${money(x.reste)}</small></div>${url?`<button class="secondary" type="button" onclick="ouvrirRelance('${encodeURIComponent(url)}')">Préparer WhatsApp</button>`:'<span class="note">Téléphone absent</span>'}</div>`}).join('')||'<div class="empty">Aucune échéance en retard.</div>';
+ const classes={};db.eleves.forEach(e=>{const c=e.classe||'Classe non renseignée';if(!classes[c])classes[c]={due:0,paid:0,count:0};classes[c].due+=Number(e.frais||0);classes[c].paid+=Math.min(Number(e.frais||0),montantPayeEleve(e.id));classes[c].count++;});
+ document.getElementById('classement-recouvrement').innerHTML=Object.entries(classes).map(([c,v])=>({c,...v,rate:v.due?100*v.paid/v.due:0})).sort((a,b)=>b.rate-a.rate).map(x=>`<div class="item"><div><b>${esc(x.c)}</b><small>${x.count} élève(s) • Encaissé : ${money(x.paid)} / ${money(x.due)}</small></div><b>${x.rate.toFixed(1).replace('.',',')} %</b></div>`).join('')||'<div class="empty">Aucune classe enregistrée.</div>';
+ document.getElementById('liste-echeances').innerHTML=expanded.map(x=>`<div class="item"><div><b>${esc(x.eleveObj.nom)} ${esc(x.eleveObj.prenom)} – ${esc(x.libelle)}</b><small>${esc(x.eleveObj.classe)} • Limite : ${esc(x.date)} • Attendu : ${money(x.montant)} • Affecté : ${money(x.paye)} • Reste : ${money(x.reste)}</small></div><button class="danger" type="button" onclick="supprimerEcheance('${x.id}')">Supprimer</button></div>`).join('')||'<div class="empty">Aucune échéance saisie.</div>';
+}
+function ouvrirRelance(encoded){const url=decodeURIComponent(encoded);window.open(url,'_blank','noopener');}
+function supprimerEcheance(uid){if(!confirm('Supprimer cette échéance ?'))return;db.echeanciers=db.echeanciers.filter(x=>x.id!==uid);save();}
+function imprimerRecouvrement(){renderRecouvrement();const rows=db.eleves.map(e=>{const due=Number(e.frais||0),paid=montantPayeEleve(e.id),bal=Math.max(0,due-paid);return bal?`<tr><td>${esc(e.nom)} ${esc(e.prenom)}</td><td>${esc(e.classe)}</td><td>${money(due)}</td><td>${money(paid)}</td><td>${money(bal)}</td></tr>`:''}).join('');const w=window.open('','_blank');if(!w)return alert('Autorisez les fenêtres pop-up.');w.document.write(`<html lang="fr"><meta charset="utf-8"><title>Rapport des impayés</title><style>body{font:13px Arial;padding:24px}h2{color:#102b52;text-align:center}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:7px;text-align:left}</style><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h2><h3>RAPPORT DES IMPAYÉS – 2026–2027</h3><p>Date : ${today()}</p><table><tr><th>Élève</th><th>Classe</th><th>Frais attendus</th><th>Payé</th><th>Reste</th></tr>${rows}</table></html>`);w.document.close();w.print();}
+window.ouvrirRelance=ouvrirRelance;window.supprimerEcheance=supprimerEcheance;window.imprimerRecouvrement=imprimerRecouvrement;
+document.getElementById('form-echeance').addEventListener('submit',ev=>{ev.preventDefault();const d=data(ev.target),amount=Number(d.montant);if(!student(d.eleve)||!d.date||!Number.isFinite(amount)||amount<=0){alert('Vérifiez l’élève, la date et le montant.');return;}db.echeanciers.push({...d,id:id(),montant:amount});ev.target.reset();document.querySelector('#form-echeance [name=date]').value=today();save();alert('Échéance ajoutée.');});
+document.getElementById('form-objectif').addEventListener('submit',ev=>{ev.preventDefault();const d=data(ev.target),amount=Number(d.montant);if(!d.mois||!Number.isFinite(amount)||amount<0)return alert('Vérifiez le mois et le montant.');const old=db.objectifsRecouvrement.find(x=>x.mois===d.mois);if(old)old.montant=amount;else db.objectifsRecouvrement.push({...d,id:id(),montant:amount});save();alert('Objectif mensuel enregistré.');});
+document.getElementById('objectif-mois').addEventListener('change',renderRecouvrement);
+
+function render(){
+ renderEvaluationsPersonnel();
+ renderSuiviPedagogique();
+ renderRecouvrement();
+ renderTransport();
+ renderVieScolaire();
+ document.getElementById('s-eleves').textContent=db.eleves.length;
+ let total=db.paiements.reduce((s,p)=>s+Number(p.montant),0);
+ let attendu=db.eleves.reduce((s,e)=>s+Number(e.frais||0),0);
+ let resteTotal=db.eleves.reduce((s,e)=>s+Math.max(0,Number(e.frais||0)-db.paiements.filter(p=>p.eleve===e.id).reduce((a,p)=>a+Number(p.montant||0),0)),0);
+ document.getElementById('s-paye').textContent=money(total);
+ document.getElementById('s-impaye').textContent=money(resteTotal);
+ document.getElementById('s-pres').textContent=db.presences.length;
+ let q=(document.getElementById('recherche')?.value||'').toLowerCase();
+ document.getElementById('liste-eleves').innerHTML=db.eleves.filter(e=>(e.nom+' '+e.prenom+' '+e.classe).toLowerCase().includes(q)).map(e=>`<div class="item"><div><b>${esc(e.nom)} ${esc(e.prenom)}</b><small>${esc(e.classe)} • ${esc(e.telephone||'Téléphone non renseigné')} • Frais : ${money(e.frais)}</small></div><div class="item-actions"><button class="secondary" onclick="voirFiche('${e.id}')">Fiche</button><button class="danger" onclick="del('eleves','${e.id}')">Supprimer</button></div></div>`).join('')||'<div class="empty">Aucun élève enregistré.</div>';
+ ['paiement','presence','note'].forEach(k=>{let s=document.getElementById('select-'+k);let old=s.value;s.innerHTML='<option value="">Choisir un élève</option>'+db.eleves.map(e=>`<option value="${e.id}">${esc(e.nom)} ${esc(e.prenom)} – ${esc(e.classe)}</option>`).join('');s.value=old});
+ document.getElementById('liste-paiements').innerHTML=db.paiements.slice().reverse().map(p=>`<div class="item"><div><b>${money(p.montant)} – ${esc(p.motif)}</b><small>${esc(student(p.eleve)?.nom||'Élève supprimé')} ${esc(student(p.eleve)?.prenom||'')} • ${esc(p.date)} • ${esc(p.reference||'')}</small></div><div class="item-actions"><button class="secondary" onclick="imprimerRecu('${p.id}')">Imprimer reçu</button><button class="danger" onclick="del('paiements','${p.id}')">Supprimer</button></div></div>`).join('')||'<div class="empty">Aucun paiement.</div>';
+ const presenceClass=document.getElementById('presence-classe');
+ const chosenPresenceClass=presenceClass.value;
+ const presenceClasses=[...new Set(db.eleves.map(e=>e.classe).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ presenceClass.innerHTML='<option value="">Toutes les classes</option>'+presenceClasses.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+ presenceClass.value=presenceClasses.includes(chosenPresenceClass)?chosenPresenceClass:'';
+ const monthInput=document.getElementById('presence-mois');
+ const month=monthInput.value||today().slice(0,7);
+ const filteredPresence=db.presences.filter(p=>String(p.date||'').slice(0,7)===month&&(!presenceClass.value||student(p.eleve)?.classe===presenceClass.value));
+ document.getElementById('pres-total').textContent=filteredPresence.length;
+ document.getElementById('pres-presents').textContent=filteredPresence.filter(p=>p.statut==='Présent').length;
+ document.getElementById('pres-absents').textContent=filteredPresence.filter(p=>p.statut==='Absent').length;
+ document.getElementById('pres-retards').textContent=filteredPresence.filter(p=>p.statut==='Retard').length;
+ const perStudent=db.eleves.filter(e=>!presenceClass.value||e.classe===presenceClass.value).map(e=>{const rows=filteredPresence.filter(p=>p.eleve===e.id);return {e,p:rows.filter(x=>x.statut==='Présent').length,a:rows.filter(x=>x.statut==='Absent').length,r:rows.filter(x=>x.statut==='Retard').length,total:rows.length};}).filter(x=>x.total).sort((a,b)=>b.a-a.a);
+ document.getElementById('rapport-presences').innerHTML=perStudent.map(x=>`<div class="item"><div><b>${esc(x.e.nom)} ${esc(x.e.prenom)}</b><small>${esc(x.e.classe)} • Présents : ${x.p} • Absents : ${x.a} • Retards : ${x.r}</small></div></div>`).join('')||'<div class="empty">Aucune donnée pour ce mois et cette classe.</div>';
+ document.getElementById('liste-presences').innerHTML=db.presences.slice().reverse().slice(0,40).map(p=>`<div class="item"><div><b>${esc(student(p.eleve)?.nom||'Élève supprimé')} ${esc(student(p.eleve)?.prenom||'')}</b><small>${esc(p.date)} • ${esc(p.statut)}${p.motif?' • Motif : '+esc(p.motif):''}</small></div><button class="danger" onclick="del('presences','${p.id}')">Supprimer</button></div>`).join('')||'<div class="empty">Aucune présence.</div>';
+ document.getElementById('liste-notes').innerHTML=db.notes.slice().reverse().map(n=>`<div class="item"><div><b>${esc(student(n.eleve)?.nom||'Élève supprimé')} ${esc(student(n.eleve)?.prenom||'')} – ${esc(n.note)}/20</b><small>${esc(n.matiere)} • ${esc(n.periode)} • ${esc(n.date)}</small></div><button class="danger" onclick="del('notes','${n.id}')">Supprimer</button></div>`).join('')||'<div class="empty">Aucune note.</div>';
+ remplirSelectBulletin();
+
+ // Module finances : calcul du solde indépendamment pour chaque élève.
+ document.getElementById('f-attendu').textContent=money(attendu);
+ document.getElementById('f-encaisse').textContent=money(total);
+ document.getElementById('f-reste').textContent=money(resteTotal);
+ const classSelect=document.getElementById('filtre-classe');
+ const selectedClass=classSelect.value;
+ const knownClasses=[...new Set(db.eleves.map(e=>e.classe).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ classSelect.innerHTML='<option value="">Toutes les classes</option>'+knownClasses.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+ classSelect.value=knownClasses.includes(selectedClass)?selectedClass:'';
+ const financeQuery=(document.getElementById('recherche-finance').value||'').toLowerCase().trim();
+ const financeRows=db.eleves.map(e=>{
+   const paid=db.paiements.filter(p=>p.eleve===e.id).reduce((a,p)=>a+Number(p.montant||0),0);
+   const due=Number(e.frais||0); const balance=Math.max(0,due-paid); const credit=Math.max(0,paid-due);
+   return {e,paid,due,balance,credit};
+ }).filter(x=>(!classSelect.value||x.e.classe===classSelect.value)&&(`${x.e.nom} ${x.e.prenom} ${x.e.classe}`).toLowerCase().includes(financeQuery))
+ .sort((a,b)=>b.balance-a.balance);
+ document.getElementById('liste-finances').innerHTML=financeRows.map(x=>`<div class="item"><div><b>${esc(x.e.nom)} ${esc(x.e.prenom)}</b><small>${esc(x.e.classe)} • Frais : ${money(x.due)} • Payé : ${money(x.paid)}</small><small><b>Reste : ${money(x.balance)}</b>${x.credit?' • Avance : '+money(x.credit):''}${x.due===0?' • Frais annuels non renseignés':''}</small></div><div class="item-actions"><button class="secondary" onclick="voirFiche('${x.e.id}')">Fiche</button></div></div>`).join('')||'<div class="empty">Aucun élève correspondant.</div>';
+ // Module personnel et paie
+ const personnelSelect=document.getElementById('select-personnel'); const oldPersonnel=personnelSelect.value;
+ personnelSelect.innerHTML='<option value="">Choisir un membre du personnel</option>'+db.personnel.map(t=>`<option value="${t.id}">${esc(t.nom)} ${esc(t.prenom)} – ${esc(t.fonction)}</option>`).join(''); personnelSelect.value=oldPersonnel;
+ document.getElementById('pers-total').textContent=db.personnel.length;
+ document.getElementById('pers-masse').textContent=money(db.personnel.reduce((a,t)=>a+Number(t.salaire||0),0));
+ const pm=document.getElementById('salaire-mois').value||today().slice(0,7);
+ const paidMonth=db.salaires.filter(x=>x.mois===pm).reduce((a,x)=>a+Number(x.montant||0),0);
+ const expected=db.personnel.reduce((a,t)=>a+Number(t.salaire||0),0);
+ document.getElementById('sal-attendu').textContent=money(expected); document.getElementById('sal-paye').textContent=money(paidMonth); document.getElementById('sal-reste').textContent=money(Math.max(0,expected-paidMonth));
+ const staffQuery=(document.getElementById('recherche-personnel').value||'').toLowerCase().trim();
+ document.getElementById('liste-personnel').innerHTML=db.personnel.filter(t=>(t.nom+' '+t.prenom+' '+t.fonction+' '+t.matiere).toLowerCase().includes(staffQuery)).map(t=>`<div class="item"><div><b>${esc(t.nom)} ${esc(t.prenom)}</b><small>${esc(t.fonction)}${t.matiere?' • '+esc(t.matiere):''}${t.classes?' • Classes : '+esc(t.classes):''}</small><small>Salaire mensuel prévu : <b>${money(t.salaire)}</b> • ${esc(t.telephone||'Téléphone non renseigné')}</small></div><div class="item-actions"><button class="danger" onclick="del('personnel','${t.id}')">Supprimer</button></div></div>`).join('')||'<div class="empty">Aucun membre du personnel enregistré.</div>';
+ document.getElementById('suivi-salaires').innerHTML=db.personnel.map(t=>{const pay=db.salaires.filter(x=>x.personnel===t.id&&x.mois===pm).reduce((a,x)=>a+Number(x.montant||0),0);const due=Number(t.salaire||0);return `<div class="item"><div><b>${esc(t.nom)} ${esc(t.prenom)}</b><small>${esc(t.fonction)} • Prévu : ${money(due)} • Versé : ${money(pay)}</small><small><b>Reste : ${money(Math.max(0,due-pay))}</b>${pay>due?' • Avance : '+money(pay-due):''}</small></div></div>`}).join('')||'<div class="empty">Enregistrez le personnel pour suivre les salaires.</div>';
+ document.getElementById('historique-salaires').innerHTML=db.salaires.slice().reverse().map(x=>{const t=db.personnel.find(z=>z.id===x.personnel);return `<div class="item"><div><b>${money(x.montant)} – ${esc(t?(t.nom+' '+t.prenom):'Personnel supprimé')}</b><small>Mois : ${esc(x.mois)} • Payé le : ${esc(x.date)}${x.reference?' • '+esc(x.reference):''}</small></div><button class="danger" onclick="del('salaires','${x.id}')">Supprimer</button></div>`}).join('')||'<div class="empty">Aucun paiement de salaire enregistré.</div>';
+ renderOrganisation();
+ renderAdministratif();
+ renderCommunication();
+ renderStocks();
+ renderExamens();
+ renderBibliotheque();
+}
+function voirFiche(studentId){
+ const e=student(studentId); if(!e)return;
+ const paid=db.paiements.filter(p=>p.eleve===studentId);
+ const total=paid.reduce((s,p)=>s+Number(p.montant||0),0);
+ const balance=Math.max(0,Number(e.frais||0)-total);
+ const attend=db.presences.filter(p=>p.eleve===studentId);
+ const notes=db.notes.filter(n=>n.eleve===studentId);
+ const presents=attend.filter(p=>p.statut==='Présent').length;
+ const absents=attend.filter(p=>p.statut==='Absent').length;
+ const retard=attend.filter(p=>p.statut==='Retard').length;
+ const photo=e.photo?`<img class="profile-photo" src="${e.photo}" alt="Photo de ${esc(e.nom)}">`:`<div class="profile-photo" style="display:grid;place-items:center">Photo</div>`;
+ const line=(label,value)=>`<div class="profile-line"><b>${label} :</b> ${esc(value||'Non renseigné')}</div>`;
+ document.getElementById('contenu-fiche').innerHTML=`
+ <div class="profile-head">${photo}<div><h3>${esc(e.nom)} ${esc(e.prenom)}</h3><div>${esc(e.classe)} • ${esc(e.sexe||'')}</div><small>${esc(e.id)}</small></div></div>
+ <div class="profile-block"><h3>Informations personnelles</h3>
+ ${line('Date de naissance',e.naissance)}${line('Adresse / quartier',e.adresse)}
+ </div>
+ <div class="profile-block"><h3>Parents / tuteurs</h3>
+ ${line('Nom du parent / tuteur',e.parent)}${line('Téléphone principal',e.telephone)}${line('Deuxième contact',e.telephone2)}
+ </div>
+ <div class="profile-block"><h3>Situation financière</h3>
+ ${line('Frais annuels',money(e.frais))}${line('Total payé',money(total))}${line('Reste à payer',money(balance))}
+ </div>
+ <div class="profile-block"><h3>Historique des paiements</h3>
+ ${paid.length?paid.slice().reverse().map(p=>`<div class="profile-line">${money(p.montant)} • ${esc(p.motif)} • ${esc(p.date)} ${p.reference?'• '+esc(p.reference):''}</div>`).join(''):'<div class="empty">Aucun paiement enregistré.</div>'}
+ </div>
+ <div class="profile-block"><h3>Suivi scolaire</h3>
+ ${line('Présences enregistrées',attend.length)}${line('Présent',presents)}${line('Absent',absents)}${line('Retard',retard)}
+ ${notes.length?'<h3 style="margin-top:12px">Notes</h3>'+notes.slice().reverse().map(n=>`<div class="profile-line">${esc(n.matiere)} : <b>${esc(n.note)}/20</b> • ${esc(n.periode)} • ${esc(n.date)}</div>`).join(''):'<div class="note">Aucune note enregistrée.</div>'}
+ </div>`;
+ const card=document.getElementById('fiche-eleve');card.hidden=false;card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderControl(){
+ const dateEl=document.getElementById('caisse-date');if(!dateEl)return;
+ if(!dateEl.value)dateEl.value=today();
+ const date=dateEl.value;
+ const items=[];
+ db.paiements.filter(x=>x.date===date).forEach(x=>{const e=student(x.eleve)||{};items.push({date,type:'Entrée',montant:Number(x.montant||0),libelle:`Paiement scolaire – ${e.nom||''} ${e.prenom||''}`.trim(),user:'Enregistrement V20'});});
+ db.comptabilite.filter(x=>x.date===date).forEach(x=>items.push({date,type:x.type==='recette'?'Entrée':'Sortie',montant:Number(x.montant||0),libelle:x.libelle||x.categorie||'Opération comptable',user:'Comptabilité'}));
+ db.salaires.filter(x=>x.date===date).forEach(x=>{const t=db.personnel.find(z=>z.id===x.personnel)||{};items.push({date,type:'Sortie',montant:Number(x.montant||0),libelle:`Salaire – ${t.nom||''} ${t.prenom||''}`.trim(),user:'Paie'});});
+ const ins=items.filter(x=>x.type==='Entrée').reduce((a,x)=>a+x.montant,0),outs=items.filter(x=>x.type==='Sortie').reduce((a,x)=>a+x.montant,0);
+ document.getElementById('caisse-entrees').textContent=money(ins);document.getElementById('caisse-sorties').textContent=money(outs);document.getElementById('caisse-solde').textContent=money(ins-outs);
+ document.getElementById('caisse-detail').innerHTML=items.map(x=>`<div class="item"><div><b>${esc(x.type)} – ${money(x.montant)}</b><small>${esc(x.libelle)}</small></div><small>${esc(x.date)}</small></div>`).join('')||'<div class="empty">Aucune opération de caisse à cette date.</div>';
+ const ud=document.getElementById('audit-user'),selected=ud?ud.value:'';if(ud){const names=[...new Set(auditLog.map(x=>x.user))];ud.innerHTML='<option value="">Tous les utilisateurs</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');ud.value=selected;}
+ const ad=document.getElementById('audit-date')?.value||'';const uf=ud?.value||'';const logs=auditLog.filter(x=>(!ad||x.jour===ad)&&(!uf||x.user===uf));
+ document.getElementById('liste-audit').innerHTML=logs.slice(0,250).map(x=>`<div class="item"><div><b>${esc(x.action)} – ${esc(x.entity)}</b><small>${esc(x.detail)}</small><small>${esc(new Date(x.date).toLocaleString('fr-FR'))} • ${esc(x.user)}</small></div></div>`).join('')||'<div class="empty">Aucune opération correspondant aux filtres.</div>';
+}
+function imprimerJournal(){renderControl();const html=document.getElementById('liste-audit').innerHTML;const w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}w.document.write(`<html><head><meta charset="utf-8"><title>Journal des opérations</title><style>body{font:13px Arial;padding:24px;color:#172338}.item{border-bottom:1px solid #ddd;padding:9px}.item small{display:block;color:#555}h2{color:#102b52}</style></head><body><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h2><h3>Journal des opérations – V20</h3>${html}</body></html>`);w.document.close();w.print();}
+function imprimerCaisse(){renderControl();const date=document.getElementById('caisse-date').value,html=document.getElementById('caisse-detail').innerHTML;const w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}w.document.write(`<html><head><meta charset="utf-8"><title>Rapport quotidien de caisse</title><style>body{font:13px Arial;padding:24px;color:#172338}.item{border-bottom:1px solid #ddd;padding:9px}.item small{display:block;color:#555}.stat{display:inline-block;border:1px solid #ccd5e1;padding:12px;margin:5px}.stat b{display:block;font-size:18px}h2{color:#102b52}</style></head><body><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h2><h3>Rapport quotidien de caisse – ${esc(date)}</h3><div class="stat"><b>${document.getElementById('caisse-entrees').textContent}</b>Entrées</div><div class="stat"><b>${document.getElementById('caisse-sorties').textContent}</b>Sorties</div><div class="stat"><b>${document.getElementById('caisse-solde').textContent}</b>Solde net</div>${html}<p>Signature de la caissière : ____________________</p><p>Visa du RAF : ____________________</p></body></html>`);w.document.close();w.print();}
+document.getElementById('caisse-date')?.addEventListener('change',renderControl);
+document.getElementById('audit-date')?.addEventListener('change',renderControl);
+document.getElementById('audit-user')?.addEventListener('change',renderControl);
+
+window.voirFiche=voirFiche;
+document.getElementById('fermer-fiche').addEventListener('click',()=>{document.getElementById('fiche-eleve').hidden=true});
+function del(type,id){if(confirm('Confirmer la suppression ?')){db[type]=db[type].filter(x=>x.id!==id);save()}}
+window.del=del;
+function data(form){return Object.fromEntries(new FormData(form).entries())}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function renderOrganisation(){
+ const classSel=document.getElementById('emploi-classe'), filter=document.getElementById('filtre-emploi');
+ const oldClass=classSel.value, oldFilter=filter.value;
+ const names=[...new Set([...db.classes.map(c=>c.nom),...db.eleves.map(e=>e.classe).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'fr'));
+ const opts=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+ classSel.innerHTML='<option value="">Choisir une classe</option>'+opts; classSel.value=names.includes(oldClass)?oldClass:'';
+ filter.innerHTML='<option value="">Toutes les classes</option>'+opts; filter.value=names.includes(oldFilter)?oldFilter:'';
+ document.getElementById('emploi-enseignant').innerHTML='<option value="">Non attribué</option>'+db.personnel.filter(t=>t.fonction==='Enseignant(e)'||t.matiere).map(t=>`<option value="${t.id}">${esc(t.nom)} ${esc(t.prenom)}${t.matiere?' – '+esc(t.matiere):''}</option>`).join('');
+ document.getElementById('liste-classes').innerHTML=db.classes.map(c=>{const count=db.eleves.filter(e=>e.classe===c.nom).length;return `<div class="item"><div><b>${esc(c.nom)}</b><small>${esc(c.niveau)} • ${count} élève(s)${c.salle?' • '+esc(c.salle):''}${c.capacite?' • Capacité : '+esc(c.capacite):''}</small></div><button class="danger" onclick="supprimerClasse('${c.id}')">Supprimer</button></div>`}).join('')||'<div class="empty">Aucune classe créée. Vous pouvez commencer par le formulaire ci-dessus.</div>';
+ const days=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+ const rows=db.emploisTemps.filter(x=>!filter.value||x.classe===filter.value).slice().sort((a,b)=>days.indexOf(a.jour)-days.indexOf(b.jour)||a.debut.localeCompare(b.debut));
+ document.getElementById('liste-emplois').innerHTML=rows.map(x=>{const t=db.personnel.find(p=>p.id===x.enseignant);return `<div class="item"><div><b>${esc(x.jour)} • ${esc(x.debut)}–${esc(x.fin)} : ${esc(x.matiere)}</b><small>${esc(x.classe)} • ${esc(t?t.nom+' '+t.prenom:'Enseignant non attribué')}${x.salle?' • '+esc(x.salle):''}</small></div><button class="danger" onclick="supprimerEmploi('${x.id}')">Supprimer</button></div>`}).join('')||'<div class="empty">Aucun cours programmé pour ce filtre.</div>';
+}
+function supprimerClasse(cid){const c=db.classes.find(x=>x.id===cid);if(!c)return;if(db.emploisTemps.some(x=>x.classe===c.nom)){alert('Cette classe possède un emploi du temps. Supprimez d’abord ses cours.');return;}if(confirm('Supprimer cette classe de la liste ? Les dossiers des élèves ne seront pas modifiés.')){db.classes=db.classes.filter(x=>x.id!==cid);save();}}
+function supprimerEmploi(eid){if(confirm('Supprimer ce cours du planning ?')){db.emploisTemps=db.emploisTemps.filter(x=>x.id!==eid);save();}}
+function imprimerEmploi(){const list=document.getElementById('liste-emplois');if(!list||!list.querySelector('.item')){alert('Aucun emploi du temps à imprimer.');return;}window.print();}
+window.supprimerClasse=supprimerClasse;window.supprimerEmploi=supprimerEmploi;window.imprimerEmploi=imprimerEmploi;
+document.getElementById('form-classe').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(db.classes.some(c=>(c.nom||'').trim().toLowerCase()===d.nom.trim().toLowerCase())||db.eleves.some(c=>(c.classe||'').trim().toLowerCase()===d.nom.trim().toLowerCase())){alert('Cette classe existe déjà ou est déjà utilisée par un élève.');return;}db.classes.push({...d,id:id()});e.target.reset();save();alert('Classe créée.');});
+document.getElementById('form-emploi').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(!d.classe){alert('Choisissez une classe.');return;}if(d.fin<=d.debut){alert('L’heure de fin doit être après l’heure de début.');return;}const clash=db.emploisTemps.some(x=>x.jour===d.jour&&x.classe===d.classe&&d.debut<x.fin&&d.fin>x.debut);if(clash&&!confirm('Un cours chevauche déjà cet horaire pour cette classe. Ajouter quand même ?'))return;db.emploisTemps.push({...d,id:id()});e.target.reset();document.querySelector('#form-emploi [name=debut]').value='08:00';document.querySelector('#form-emploi [name=fin]').value='09:00';save();alert('Cours ajouté à l’emploi du temps.');});
+document.getElementById('filtre-emploi').addEventListener('change',renderOrganisation);
+
+document.getElementById('form-personnel').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);db.personnel.push({...d,id:id(),salaire:Number(d.salaire||0)});e.target.reset();save();alert('Membre du personnel enregistré.')});
+document.getElementById('form-salaire').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(!db.personnel.some(t=>t.id===d.personnel)){alert('Sélectionnez un membre du personnel.');return;}db.salaires.push({...d,id:id(),montant:Number(d.montant||0)});e.target.reset();document.querySelector('#form-salaire [name=mois]').value=today().slice(0,7);document.querySelector('#form-salaire [name=date]').value=today();save();alert('Paiement de salaire enregistré.')});
+document.getElementById('recherche-personnel').addEventListener('input',render);document.getElementById('salaire-mois').addEventListener('change',render);
+document.getElementById('form-eleve').addEventListener('submit',async e=>{e.preventDefault();let d=data(e.target);const file=document.getElementById('photo-eleve').files[0];if(file){if(file.size>1200000){alert('Photo trop lourde. Choisissez une image de moins de 1,2 Mo.');return;}d.photo=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});}else{delete d.photo;}db.eleves.push({...d,id:id(),frais:Number(d.frais||0)});e.target.reset();save();alert('Élève enregistré.')});
+document.getElementById('form-paiement').addEventListener('submit',e=>{e.preventDefault();let d=data(e.target);const paymentId=id();const seq=String(db.paiements.length+1).padStart(5,'0');db.paiements.push({...d,id:paymentId,numeroRecu:'ME-'+new Date().getFullYear()+'-'+seq,montant:Number(d.montant)});e.target.reset();save();alert('Paiement enregistré. Vous pouvez maintenant imprimer le reçu depuis l’historique des paiements.')});
+document.getElementById('form-presence').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);const duplicate=db.presences.some(p=>p.eleve===d.eleve&&p.date===d.date);if(duplicate&&!confirm('Une présence est déjà enregistrée pour cet élève à cette date. Ajouter quand même ?'))return;db.presences.push({...d,id:id()});e.target.reset();document.querySelector('#form-presence [name=date]').value=today();save();alert('Présence enregistrée.')});
+document.getElementById('form-note').addEventListener('submit',e=>{e.preventDefault();let d=data(e.target);db.notes.push({...d,id:id(),note:Number(d.note)});e.target.reset();save();alert('Note enregistrée.')});
+document.getElementById('recherche').addEventListener('input',render);
+document.getElementById('recherche-finance').addEventListener('input',render);
+document.getElementById('filtre-classe').addEventListener('change',render);
+document.getElementById('presence-classe').addEventListener('change',render);
+document.getElementById('presence-mois').addEventListener('change',render);
+document.querySelectorAll('input[type=date]').forEach(x=>x.value=today());
+document.getElementById('presence-mois').value=today().slice(0,7);
+document.getElementById('salaire-mois').value=today().slice(0,7);document.querySelector('#form-salaire [name=mois]').value=today().slice(0,7);document.querySelector('#form-salaire [name=date]').value=today();
+function remplirSelectBulletin(){const sel=document.getElementById('bulletin-eleve');const old=sel.value;sel.innerHTML='<option value="">Choisir un élève</option>'+db.eleves.slice().sort((a,b)=>(a.nom+' '+a.prenom).localeCompare(b.nom+' '+b.prenom,'fr')).map(e=>`<option value="${e.id}">${esc(e.nom)} ${esc(e.prenom)} – ${esc(e.classe)}</option>`).join('');sel.value=old;}
+function appreciation(m){if(m>=16)return 'Très bien';if(m>=14)return 'Bien';if(m>=12)return 'Assez bien';if(m>=10)return 'Passable';return 'Des efforts supplémentaires sont nécessaires';}
+
+function nombreEnLettres(n){
+ n=Math.floor(Math.abs(Number(n)||0)); if(n===0)return 'zéro';
+ const u=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'];
+ function sous100(x){if(x<=16)return u[x];if(x<20)return 'dix-'+u[x-10];let d=Math.floor(x/10),r=x%10;let dizaines=['','','vingt','trente','quarante','cinquante','soixante','','quatre-vingt'];if(x<70)return dizaines[d]+(r===1?' et un':r?'-'+u[r]:'');if(x<80)return 'soixante-'+sous100(x-60);return 'quatre-vingt'+(r?' - '+sous100(r):'s');}
+ function sous1000(x){let c=Math.floor(x/100),r=x%100;if(!c)return sous100(x);let cent=c===1?'cent':u[c]+' cent';if(r===0&&c>1)cent+='s';return cent+(r?' '+sous100(r):'');}
+ let parts=[];let milliards=Math.floor(n/1e9);n%=1e9;let millions=Math.floor(n/1e6);n%=1e6;let milliers=Math.floor(n/1000);n%=1000;
+ if(milliards)parts.push(sous1000(milliards)+' milliard'+(milliards>1?'s':''));if(millions)parts.push(sous1000(millions)+' million'+(millions>1?'s':''));if(milliers)parts.push((milliers===1?'':sous1000(milliers)+' ')+'mille');if(n)parts.push(sous1000(n));return parts.join(' ');
+}
+function imprimerRecu(paymentId){
+ const p=db.paiements.find(x=>x.id===paymentId);if(!p)return;const e=student(p.eleve)||{};
+ const numero=p.numeroRecu||('ME-'+String(p.date||'').slice(0,4)+'-'+String(db.paiements.indexOf(p)+1).padStart(5,'0'));
+ const montant=Number(p.montant||0);const zone=document.getElementById('zone-recu');
+ zone.innerHTML=`<div class="receipt" id="recu-impression"><div class="receipt-head"><b>RÉPUBLIQUE DU CONGO</b><br><small>Unité • Travail • Progrès</small><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h2><b>DISCIPLINE • TRAVAIL • EXCELLENCE</b><p>Reçu de paiement scolaire</p></div><div class="receipt-title">REÇU N° ${esc(numero)}</div><div class="receipt-line"><b>Reçu de :</b> ${esc((e.nom||'')+' '+(e.prenom||''))}</div><div class="receipt-line"><b>Classe :</b> ${esc(e.classe||'Non renseignée')}</div><div class="receipt-line"><b>Date :</b> ${esc(p.date||'')}</div><div class="receipt-line"><b>Motif :</b> ${esc(p.motif||'Paiement')}</div><div class="receipt-line"><b>Référence / observation :</b> ${esc(p.reference||'—')}</div><div class="receipt-total">Montant payé : ${money(montant)}</div><p><b>Arrêté en lettres :</b> ${esc(nombreEnLettres(montant))} francs CFA.</p><div class="receipt-sign"><div>La Caisse</div><div>Le bénéficiaire</div></div><p style="text-align:center;font-size:11px;margin-top:18px">Merci de conserver ce reçu.</p></div><div class="no-print" style="text-align:center;margin:12px"><button class="primary" type="button" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button class="secondary" type="button" onclick="document.getElementById('zone-recu').innerHTML=''">Fermer</button></div>`;
+ zone.scrollIntoView({behavior:'smooth',block:'start'});
+}
+window.imprimerRecu=imprimerRecu;
+
+function genererBulletin(){
+ const sid=document.getElementById('bulletin-eleve').value, periode=document.getElementById('bulletin-periode').value, box=document.getElementById('apercu-bulletin');
+ const e=student(sid); if(!e){box.innerHTML='<p class="empty">Choisissez un élève.</p>';return;}
+ const marks=db.notes.filter(n=>n.eleve===sid&&n.periode===periode);
+ const groups={};marks.forEach(n=>{const k=String(n.matiere||'Autre').trim();(groups[k]??=[]).push(Number(n.note));});
+ const rows=Object.entries(groups).map(([matiere,vals])=>({matiere,nb:vals.length,moy:vals.reduce((a,b)=>a+b,0)/vals.length})).sort((a,b)=>a.matiere.localeCompare(b.matiere,'fr'));
+ const avg=marks.length?marks.reduce((a,n)=>a+Number(n.note),0)/marks.length:null;
+ const classmates=db.eleves.filter(x=>x.classe===e.classe).map(x=>{const ns=db.notes.filter(n=>n.eleve===x.id&&n.periode===periode);return {id:x.id,moy:ns.length?ns.reduce((a,n)=>a+Number(n.note),0)/ns.length:null};}).filter(x=>x.moy!==null).sort((a,b)=>b.moy-a.moy);
+ const rank=avg===null?'-':(classmates.findIndex(x=>x.id===sid)+1)+' / '+classmates.length;
+ const obs=document.getElementById('bulletin-observation').value.trim(), decision=document.getElementById('bulletin-decision').value.trim();
+ const presence=db.presences.filter(x=>x.eleve===sid);const abs=presence.filter(x=>x.statut==='Absent').length;const retard=presence.filter(x=>x.statut==='Retard').length;
+ box.innerHTML=`<div class="bulletin" id="bulletin-impression"><div class="bulletin-head"><div><b>RÉPUBLIQUE DU CONGO</b><br><small>Unité • Travail • Progrès</small></div><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h2><b>DISCIPLINE • TRAVAIL • EXCELLENCE</b><h3 style="margin:10px 0 0">BULLETIN DE NOTES – ${esc(periode.toUpperCase())}</h3><small>Année scolaire 2026–2027</small></div>
+ <div class="bulletin-meta"><div><b>Élève :</b> ${esc(e.nom)} ${esc(e.prenom)}</div><div><b>Classe :</b> ${esc(e.classe)}</div><div><b>Sexe :</b> ${esc(e.sexe||'-')}</div><div><b>Rang :</b> ${rank}</div></div>
+ <table><thead><tr><th>Matière</th><th>Nombre de notes</th><th>Moyenne / 20</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.matiere)}</td><td>${r.nb}</td><td>${r.moy.toFixed(2).replace('.',',')}</td></tr>`).join('')||'<tr><td colspan="3">Aucune note enregistrée pour ce trimestre.</td></tr>'}</tbody></table>
+ <p class="bulletin-total">Moyenne générale : ${avg===null?'Non disponible':avg.toFixed(2).replace('.',',')+' / 20'}</p><p><b>Appréciation :</b> ${avg===null?'Non disponible':appreciation(avg)}</p>
+ <p><b>Assiduité (données saisies) :</b> ${abs} absence(s) • ${retard} retard(s)</p><p><b>Observation :</b> ${esc(obs||'—')}</p><p><b>Décision du conseil :</b> ${esc(decision||'À compléter par le conseil de classe')}</p>
+ <div class="bulletin-sign"><div>Le titulaire de classe</div><div>La Direction</div></div><p style="text-align:center;font-size:11px;margin-top:18px">Document généré par l'application de gestion scolaire.</p></div>
+ <div class="no-print"><button class="primary" type="button" onclick="window.print()">Imprimer / Enregistrer en PDF</button></div>`;
+}
+document.getElementById('generer-bulletin').addEventListener('click',genererBulletin);
+function renderAdministratif(){
+ const opts='<option value="">Choisir un élève</option>'+db.eleves.slice().sort((a,b)=>(a.nom+' '+a.prenom).localeCompare(b.nom+' '+b.prenom,'fr')).map(e=>`<option value="${e.id}">${esc(e.nom)} ${esc(e.prenom)} – ${esc(e.classe)}</option>`).join('');
+ ['admin-eleve','mouvement-eleve'].forEach(id=>{const el=document.getElementById(id),old=el.value;el.innerHTML=opts;el.value=old;});
+ const records=db.dossiersAdmin.slice().reverse();
+ document.getElementById('liste-admin').innerHTML=records.map(r=>{const e=student(r.eleve)||{};const docs=['acteNaissance','certificat','bulletin','photos','carnet','autresPieces'].filter(k=>r[k]==='Oui').length;return `<div class="item"><div><b>${esc(e.nom||'Élève')} ${esc(e.prenom||'')}</b><small>${esc(e.classe||'')} • ${esc(r.operation)} • ${esc(r.dateInscription)} • Pièces reçues : ${docs}/6</small><small>Année : ${esc(r.annee)}${r.ancienEtablissement?' • Ancien établissement : '+esc(r.ancienEtablissement):''}</small></div></div>`}).join('')||'<div class="empty">Aucun dossier administratif enregistré.</div>';
+ document.getElementById('liste-mouvements').innerHTML=db.mouvements.slice().reverse().map(m=>{const e=student(m.eleve)||{};return `<div class="item"><div><b>${esc(e.nom||'Élève')} ${esc(e.prenom||'')} – ${esc(m.type)}</b><small>${esc(e.classe||'')} • ${esc(m.date)}${m.destination?' • Destination : '+esc(m.destination):''}</small><small>${esc(m.motif||'Aucun motif renseigné')}</small></div></div>`}).join('')||'<div class="empty">Aucun transfert ou départ enregistré.</div>';
+ const sel=document.getElementById('liste-officielle-classe'),old=sel.value;const classes=[...new Set(db.eleves.map(e=>e.classe).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));sel.innerHTML='<option value="">Choisir une classe</option>'+classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');sel.value=classes.includes(old)?old:'';afficherListeOfficielle();renderComptabilite();
+}
+function afficherListeOfficielle(){const c=document.getElementById('liste-officielle-classe').value;const rows=db.eleves.filter(e=>!c||e.classe===c).slice().sort((a,b)=>(a.nom+' '+a.prenom).localeCompare(b.nom+' '+b.prenom,'fr'));document.getElementById('apercu-liste-officielle').innerHTML=`<div id="liste-officielle-impression" class="card"><h3 style="text-align:center">COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h3><p style="text-align:center">LISTE DES ÉLÈVES – ${esc(c||'Toutes les classes')} • 2026–2027</p><p>Effectif : <b>${rows.length}</b></p><table><thead><tr><th>N°</th><th>Nom et prénom(s)</th><th>Sexe</th><th>Date de naissance</th><th>Parent / tuteur</th><th>Téléphone</th></tr></thead><tbody>${rows.map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.nom)} ${esc(e.prenom)}</td><td>${esc(e.sexe||'')}</td><td>${esc(e.naissance||'')}</td><td>${esc(e.parent||'')}</td><td>${esc(e.telephone||'')}</td></tr>`).join('')}</tbody></table></div>`;}
+function imprimerListeOfficielle(){if(!document.getElementById('liste-officielle-impression')?.querySelector('tbody tr')){alert('Aucun élève à imprimer pour cette classe.');return;}window.print();}
+window.imprimerListeOfficielle=imprimerListeOfficielle;
+document.getElementById('liste-officielle-classe').addEventListener('change',afficherListeOfficielle);
+document.getElementById('form-admin').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(!student(d.eleve)){alert('Choisissez un élève valide.');return;}const {eleve,...record}=d;db.dossiersAdmin.push({...record,eleve,id:id()});e.target.reset();document.querySelector('#form-admin [name=dateInscription]').value=today();save();alert('Dossier administratif enregistré.');});
+document.getElementById('form-mouvement').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(!student(d.eleve)){alert('Choisissez un élève valide.');return;}db.mouvements.push({...d,id:id()});e.target.reset();document.querySelector('#form-mouvement [name=date]').value=today();
+if(document.querySelector('#form-preinscription [name=date]'))document.querySelector('#form-preinscription [name=date]').value=today();save();alert('Mouvement enregistré.');});
+document.querySelector('#form-admin [name=dateInscription]').value=today();document.querySelector('#form-mouvement [name=date]').value=today();
+if(document.querySelector('#form-preinscription [name=date]'))document.querySelector('#form-preinscription [name=date]').value=today();
+
+function renderCommunication(){
+ const fill=(id)=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">Choisir un élève</option>'+db.eleves.slice().sort((a,b)=>(a.nom+' '+a.prenom).localeCompare(b.nom+' '+b.prenom,'fr')).map(e=>`<option value="${e.id}">${esc(e.nom)} ${esc(e.prenom)} – ${esc(e.classe)}</option>`).join('');el.value=db.eleves.some(e=>e.id===old)?old:'';};
+ fill('contact-eleve');fill('message-eleve');
+ const alerts=[];
+ db.presences.filter(p=>p.statut==='Absent').slice().reverse().slice(0,100).forEach(p=>{const e=student(p.eleve);if(e)alerts.push({e,type:'Absence',detail:`Absence enregistrée le ${p.date||'date inconnue'}`,date:p.date||''});});
+ db.eleves.forEach(e=>{const paid=db.paiements.filter(p=>p.eleve===e.id).reduce((a,p)=>a+Number(p.montant||0),0);const due=Number(e.frais||0);const bal=Math.max(0,due-paid);if(due>0&&bal>0)alerts.push({e,type:'Solde scolaire',detail:`Reste à payer : ${money(bal)}`,date:''});});
+ document.getElementById('alertes-parents').innerHTML=alerts.slice(0,80).map(a=>`<div class="item"><div><b>${esc(a.type)} – ${esc(a.e.nom)} ${esc(a.e.prenom)}</b><small>${esc(a.e.classe)} • ${esc(a.detail)} • Parent : ${esc(a.e.parent||'non renseigné')} • Tél. : ${esc(a.e.telephone||'non renseigné')}</small></div><button class="secondary" onclick="preparerMessage('${a.e.id}','${a.type}')">Préparer</button></div>`).join('')||'<div class="empty">Aucune alerte de suivi pour le moment.</div>';
+ document.getElementById('historique-parents').innerHTML=db.communications.slice().reverse().map(m=>{const e=student(m.eleve)||{};const phone=(e.telephone||'').replace(/[^0-9]/g,'');const wa=phone?`https://wa.me/${phone}?text=${encodeURIComponent(m.message||'')}`:'';return `<div class="item"><div><b>${esc(m.objet)} – ${esc(e.nom||'Élève')} ${esc(e.prenom||'')}</b><small>${esc(e.classe||'')} • ${esc(m.date)} • ${esc(m.canal)} • ${esc(m.statut)}</small><small>${esc(m.message)}</small></div><div class="item-actions">${wa&&m.canal==='WhatsApp'?`<button class="secondary" onclick="ouvrirWhatsApp('${m.id}')">WhatsApp</button>`:''}<button class="danger" onclick="supprimerCommunication('${m.id}')">Supprimer</button></div></div>`}).join('')||'<div class="empty">Aucun échange enregistré.</div>';
+}
+function afficherContact(){const e=student(document.getElementById('contact-eleve').value);const box=document.getElementById('contact-details');if(!e){box.innerHTML='<p class="empty">Sélectionnez un élève pour consulter ou modifier les coordonnées du parent / tuteur.</p>';return;}box.innerHTML=`<form id="form-contact"><div class="row"><div><label>Nom du parent / tuteur</label><input name="parent" value="${esc(e.parent||'')}"></div><div><label>Téléphone principal</label><input name="telephone" inputmode="tel" value="${esc(e.telephone||'')}"></div></div><label>Deuxième contact</label><input name="telephone2" inputmode="tel" value="${esc(e.telephone2||'')}"><label>Adresse / quartier</label><input name="adresse" value="${esc(e.adresse||'')}"><button class="primary" type="submit">Mettre à jour le contact</button></form>`;document.getElementById('form-contact').addEventListener('submit',ev=>{ev.preventDefault();const d=data(ev.target);Object.assign(e,d);save();alert('Coordonnées du parent mises à jour.');});}
+function preparerMessage(studentId,objet){document.getElementById('message-eleve').value=studentId;document.querySelector('#form-message [name=objet]').value=objet==='Solde scolaire'?'Retard de paiement':objet;document.getElementById('form-message').scrollIntoView({behavior:'smooth',block:'center'});}
+function supprimerCommunication(cid){if(confirm('Supprimer cet échange de l’historique ?')){db.communications=db.communications.filter(x=>x.id!==cid);save();}}
+function ouvrirWhatsApp(cid){const m=db.communications.find(x=>x.id===cid);if(!m)return;const e=student(m.eleve);if(!e||!e.telephone){alert('Aucun numéro de téléphone principal renseigné pour ce parent.');return;}const phone=String(e.telephone).replace(/[^0-9]/g,'');window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(m.message||''),'_blank');}
+window.preparerMessage=preparerMessage;window.supprimerCommunication=supprimerCommunication;window.ouvrirWhatsApp=ouvrirWhatsApp;
+document.getElementById('contact-eleve').addEventListener('change',afficherContact);
+document.getElementById('form-message').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(!student(d.eleve)){alert('Choisissez un élève valide.');return;}db.communications.push({...d,id:id()});e.target.reset();document.querySelector('#form-message [name=date]').value=today();save();alert('Échange enregistré dans l’historique.');});
+document.querySelector('#form-message [name=date]').value=today();
+
+
+// Gestion des stocks : quantités calculées à partir du stock initial et des mouvements.
+function stockQuantite(articleId){
+ const a=db.stockArticles.find(x=>x.id===articleId); if(!a)return 0;
+ return Number(a.initial||0)+db.stockMouvements.filter(x=>x.article===articleId).reduce((n,x)=>n+(x.type==='entree'?1:-1)*Number(x.quantite||0),0);
+}
+function renderStocks(){
+ const sel=document.getElementById('stock-article-select'); if(!sel)return;
+ const old=sel.value;
+ sel.innerHTML='<option value="">Choisir un article</option>'+db.stockArticles.slice().sort((a,b)=>a.nom.localeCompare(b.nom,'fr')).map(a=>`<option value="${a.id}">${esc(a.nom)} – Disponible : ${stockQuantite(a.id)} ${esc(a.unite)}</option>`).join('');
+ sel.value=db.stockArticles.some(a=>a.id===old)?old:'';
+ const filter=document.getElementById('stock-filtre').value;
+ const articles=db.stockArticles.filter(a=>!filter||a.categorie===filter).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
+ const low=db.stockArticles.filter(a=>stockQuantite(a.id)<=Number(a.minimum||0));
+ document.getElementById('stock-nb').textContent=db.stockArticles.length;
+ document.getElementById('stock-total').textContent=db.stockArticles.reduce((n,a)=>n+stockQuantite(a.id),0).toLocaleString('fr-FR');
+ document.getElementById('stock-alertes').textContent=low.length;
+ document.getElementById('liste-stock').innerHTML=articles.map(a=>{const q=stockQuantite(a.id),isLow=q<=Number(a.minimum||0);return `<div class="item"><div><b>${esc(a.nom)} ${isLow?'— STOCK FAIBLE':''}</b><small>${esc(a.categorie)} • ${q} ${esc(a.unite)} disponible(s) • Minimum : ${Number(a.minimum||0)} ${esc(a.unite)}</small><small>${a.fournisseur?'Fournisseur : '+esc(a.fournisseur)+' • ':''}${a.emplacement?'Emplacement : '+esc(a.emplacement):''}</small></div><div class="item-actions"><button class="danger" onclick="supprimerArticleStock('${a.id}')">Supprimer</button></div></div>`}).join('')||'<div class="empty">Aucun article enregistré.</div>';
+ document.getElementById('alertes-stock').innerHTML=low.map(a=>`<div class="item"><div><b>${esc(a.nom)}</b><small>Disponible : ${stockQuantite(a.id)} ${esc(a.unite)} • Seuil minimum : ${Number(a.minimum||0)} ${esc(a.unite)}</small></div></div>`).join('')||'<div class="empty">Aucune alerte : les stocks sont au-dessus des seuils minimums.</div>';
+ document.getElementById('historique-stock').innerHTML=db.stockMouvements.slice().reverse().map(x=>{const a=db.stockArticles.find(z=>z.id===x.article);return `<div class="item"><div><b>${x.type==='entree'?'Entrée':'Sortie'} : ${Number(x.quantite)} ${esc(a?.unite||'unité')} – ${esc(a?.nom||'Article supprimé')}</b><small>${esc(x.date)} • ${esc(x.motif)}${x.reference?' • '+esc(x.reference):''}</small><small>${esc(x.observation||'')}</small></div><button class="danger" onclick="supprimerMouvementStock('${x.id}')">Supprimer</button></div>`}).join('')||'<div class="empty">Aucun mouvement de stock enregistré.</div>';
+}
+function supprimerMouvementStock(mid){if(confirm('Supprimer ce mouvement ? Le stock disponible sera recalculé.')){db.stockMouvements=db.stockMouvements.filter(x=>x.id!==mid);save();}}
+function supprimerArticleStock(aid){if(db.stockMouvements.some(x=>x.article===aid)){alert('Cet article possède un historique. Supprimez d’abord ses mouvements si vous souhaitez le retirer.');return;}if(confirm('Supprimer cet article du stock ?')){db.stockArticles=db.stockArticles.filter(x=>x.id!==aid);save();}}
+function imprimerEtatStock(){const rows=db.stockArticles.slice().sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));const w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}w.document.write('<html><head><title>État des stocks – Michel Enseigne</title><style>body{font:14px Arial;padding:24px;color:#172338}h2{text-align:center}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px;text-align:left}</style></head><body><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE<br>ÉTAT DES STOCKS – 2026–2027</h2><table><tr><th>Article</th><th>Catégorie</th><th>Disponible</th><th>Seuil minimum</th><th>Fournisseur</th></tr>'+rows.map(a=>`<tr><td>${esc(a.nom)}</td><td>${esc(a.categorie)}</td><td>${stockQuantite(a.id)} ${esc(a.unite)}</td><td>${Number(a.minimum||0)} ${esc(a.unite)}</td><td>${esc(a.fournisseur||'')}</td></tr>`).join('')+'</table></body></html>');w.document.close();w.focus();w.print();}
+window.supprimerMouvementStock=supprimerMouvementStock;window.supprimerArticleStock=supprimerArticleStock;window.imprimerEtatStock=imprimerEtatStock;
+document.getElementById('form-stock-article').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(db.stockArticles.some(a=>a.nom.trim().toLowerCase()===d.nom.trim().toLowerCase())){alert('Cet article existe déjà. Ajoutez une entrée en stock pour augmenter sa quantité.');return;}db.stockArticles.push({...d,id:id(),initial:Number(d.initial||0),minimum:Number(d.minimum||0)});e.target.reset();save();alert('Article ajouté au stock.');});
+document.getElementById('form-stock-mouvement').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target),qty=Number(d.quantite);if(!db.stockArticles.some(a=>a.id===d.article)){alert('Choisissez un article valide.');return;}if(!Number.isFinite(qty)||qty<=0){alert('Saisissez une quantité supérieure à zéro.');return;}if(d.type==='sortie'&&qty>stockQuantite(d.article)){alert('Stock insuffisant : la sortie dépasse la quantité disponible.');return;}db.stockMouvements.push({...d,id:id(),quantite:qty});e.target.reset();document.querySelector('#form-stock-mouvement [name=date]').value=today();save();alert('Mouvement de stock enregistré.');});
+document.getElementById('stock-filtre').addEventListener('change',renderStocks);document.querySelector('#form-stock-mouvement [name=date]').value=today();
+
+// Comptabilité générale : les paiements scolaires et salaires existants sont repris automatiquement.
+function operationsComptables(){
+ const ops=[];
+ db.paiements.forEach(p=>ops.push({id:'paiement-'+p.id,type:'recette',categorie:'Frais scolaires',montant:Number(p.montant||0),date:p.date||'',libelle:`Paiement scolaire – ${(student(p.eleve)?.nom||'Élève')} ${(student(p.eleve)?.prenom||'')}`,reference:p.numeroRecu||p.reference||'',source:'automatique'}));
+ db.salaires.forEach(x=>{const t=db.personnel.find(z=>z.id===x.personnel)||{};ops.push({id:'salaire-'+x.id,type:'depense',categorie:'Salaires',montant:Number(x.montant||0),date:x.date||'',libelle:`Salaire – ${t.nom||'Personnel'} ${t.prenom||''}`,reference:x.reference||'',source:'automatique'});});
+ db.comptabilite.forEach(x=>ops.push({...x,source:'manuel'}));
+ return ops.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+}
+function renderComptabilite(){
+ const monthEl=document.getElementById('compta-mois'); if(!monthEl)return;
+ if(!monthEl.value)monthEl.value=today().slice(0,7);
+ const yearEl=document.getElementById('compta-annee'); if(!yearEl.value)yearEl.value=Number(today().slice(0,4));
+ const m=monthEl.value, y=String(yearEl.value), ops=operationsComptables();
+ const sum=(arr,type)=>arr.filter(x=>x.type===type).reduce((a,x)=>a+Number(x.montant||0),0);
+ const om=ops.filter(x=>String(x.date||'').slice(0,7)===m), oy=ops.filter(x=>String(x.date||'').slice(0,4)===y);
+ const rm=sum(om,'recette'),dm=sum(om,'depense'),ry=sum(oy,'recette'),dy=sum(oy,'depense');
+ document.getElementById('compta-recettes-mois').textContent=money(rm);document.getElementById('compta-depenses-mois').textContent=money(dm);document.getElementById('compta-solde-mois').textContent=money(rm-dm);
+ document.getElementById('compta-recettes-annee').textContent=money(ry);document.getElementById('compta-depenses-annee').textContent=money(dy);document.getElementById('compta-solde-annee').textContent=money(ry-dy);
+ const f=document.getElementById('compta-filtre').value;const rows=ops.filter(x=>f==='tous'||x.type===f);
+ document.getElementById('journal-compta').innerHTML=rows.map(x=>`<div class="item"><div><b>${x.type==='recette'?'Recette':'Dépense'} – ${money(x.montant)}</b><small>${esc(x.date)} • ${esc(x.categorie)} • ${esc(x.libelle)}</small><small>${esc(x.reference||'Sans référence')} • ${x.source==='automatique'?'Issue des modules Paiements / Personnel':'Saisie comptable'}</small></div><div class="item-actions">${x.source==='manuel'?`<button class="danger" onclick="supprimerOperationCompta('${x.id}')">Supprimer</button>`:''}</div></div>`).join('')||'<div class="empty">Aucune opération pour le moment.</div>';
+}
+function supprimerOperationCompta(oid){if(confirm('Supprimer cette opération comptable ?')){db.comptabilite=db.comptabilite.filter(x=>x.id!==oid);save();}}
+function imprimerJournalCompta(){const box=document.getElementById('journal-compta');if(!box||!box.children.length){alert('Aucune opération à imprimer.');return;}const w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}w.document.write('<html><head><title>Journal comptable – Michel Enseigne</title><style>body{font:14px Arial;padding:24px;color:#172338}h2{text-align:center}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px;text-align:left}</style></head><body><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE<br>JOURNAL DES OPÉRATIONS</h2><table><tr><th>Date</th><th>Type</th><th>Catégorie</th><th>Libellé</th><th>Montant (FCFA)</th></tr>'+operationsComptables().map(x=>`<tr><td>${esc(x.date)}</td><td>${x.type==='recette'?'Recette':'Dépense'}</td><td>${esc(x.categorie)}</td><td>${esc(x.libelle)}</td><td>${Number(x.montant||0).toLocaleString('fr-FR')}</td></tr>`).join('')+'</table></body></html>');w.document.close();w.focus();w.print();}
+window.supprimerOperationCompta=supprimerOperationCompta;window.imprimerJournalCompta=imprimerJournalCompta;
+document.getElementById('form-compta').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(!Number.isFinite(Number(d.montant))||Number(d.montant)<=0){alert('Saisissez un montant supérieur à zéro.');return;}db.comptabilite.push({...d,id:id(),montant:Number(d.montant)});e.target.reset();document.querySelector('#form-compta [name=date]').value=today();save();alert('Opération comptable enregistrée.');});
+document.getElementById('compta-mois').addEventListener('change',renderComptabilite);document.getElementById('compta-annee').addEventListener('change',renderComptabilite);document.getElementById('compta-filtre').addEventListener('change',renderComptabilite);document.querySelector('#form-compta [name=date]').value=today();
+
+// Module Examens & concours : sessions, programmation des épreuves, résultats et classement.
+function renderExamens(){
+ const classSel=document.getElementById('exam-classe'); if(!classSel)return;
+ const classes=[...new Set([...db.classes.map(c=>typeof c==='string'?c:(c.nom||c.classe||'')),...db.eleves.map(e=>e.classe||'')].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ const oldClass=classSel.value; classSel.innerHTML='<option value="">Choisir une classe</option>'+classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join(''); classSel.value=classes.includes(oldClass)?oldClass:'';
+ const fillSessions=(el)=>{const old=el.value;el.innerHTML='<option value="">Choisir une session</option>'+db.examens.slice().reverse().map(x=>`<option value="${x.id}">${esc(x.nom)} – ${esc(x.classe)}</option>`).join('');el.value=db.examens.some(x=>x.id===old)?old:(db.examens[db.examens.length-1]?.id||'');};
+ fillSessions(document.getElementById('epreuve-session'));fillSessions(document.getElementById('resultat-session'));fillSessions(document.getElementById('pv-session'));
+ const sess=document.getElementById('resultat-session').value;const epreuveSel=document.getElementById('resultat-epreuve');const oldE=epreuveSel.value;const eps=db.epreuves.filter(x=>x.examen===sess);epreuveSel.innerHTML='<option value="">Choisir une épreuve</option>'+eps.map(x=>`<option value="${x.id}">${esc(x.matiere)} – ${esc(x.date)} (${x.maximum} pts)</option>`).join('');epreuveSel.value=eps.some(x=>x.id===oldE)?oldE:(eps[0]?.id||'');
+ const chosenExam=db.examens.find(x=>x.id===sess);const eleveSel=document.getElementById('resultat-eleve');const oldS=eleveSel.value;const candidates=chosenExam?db.eleves.filter(e=>e.classe===chosenExam.classe):[];eleveSel.innerHTML='<option value="">Choisir un candidat</option>'+candidates.map(e=>`<option value="${e.id}">${esc(e.nom)} ${esc(e.prenom)}</option>`).join('');eleveSel.value=candidates.some(e=>e.id===oldS)?oldS:'';
+ const list=document.getElementById('liste-examens');list.innerHTML=db.examens.slice().reverse().map(x=>{const eps2=db.epreuves.filter(y=>y.examen===x.id);return `<div class="item"><div><b>${esc(x.nom)}</b><small>${esc(x.type)} • ${esc(x.classe)} • ${esc(x.date)} • ${esc(x.salle||'Salle à préciser')}</small><small>${eps2.length} épreuve(s) programmée(s)${x.responsable?' • Responsable : '+esc(x.responsable):''}</small>${eps2.map(y=>`<small>• ${esc(y.matiere)} : ${esc(y.date)} ${esc(y.debut)}–${esc(y.fin)} • ${esc(y.salle||'Salle non précisée')} • Surveillant : ${esc(y.surveillant||'À désigner')}</small>`).join('')}</div><button class="danger" onclick="supprimerSessionExamen('${x.id}')">Supprimer</button></div>`}).join('')||'<div class="empty">Aucune session créée.</div>';
+ renderPVExamens();
+}
+function renderPVExamens(){const idExam=document.getElementById('pv-session')?.value;const x=db.examens.find(z=>z.id===idExam);const out=document.getElementById('pv-examens');if(!out)return;if(!x){out.innerHTML='<div class="empty">Créez ou sélectionnez une session.</div>';return;}
+ const eps=db.epreuves.filter(e=>e.examen===idExam);const candidats=db.eleves.filter(e=>e.classe===x.classe);const rows=candidats.map(st=>{let total=0,coef=0,notes=[];eps.forEach(ep=>{const r=db.resultatsExamens.find(z=>z.epreuve===ep.id&&z.eleve===st.id);if(r){const c=Number(ep.coefficient||1);total+=Number(r.note)*c;coef+=c;notes.push(`${ep.matiere}: ${r.note}/${ep.maximum}`)}});return {st,moy:coef?total/coef:null,notes};}).sort((a,b)=>(b.moy??-1)-(a.moy??-1));
+ const complete=rows.filter(r=>r.moy!==null);out.innerHTML=`<h3>${esc(x.nom)} – ${esc(x.classe)}</h3><p class="note">${esc(x.type)} • Date : ${esc(x.date)} • Candidats inscrits : ${candidats.length}</p><table><thead><tr><th>Rang</th><th>Candidat</th><th>Résultats par matière</th><th>Moyenne pondérée</th><th>Décision</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${r.moy===null?'—':i+1}</td><td>${esc(r.st.nom)} ${esc(r.st.prenom)}</td><td>${r.notes.map(esc).join('<br>')||'Non noté'}</td><td>${r.moy===null?'—':r.moy.toFixed(2)+'/20'}</td><td>${r.moy===null?'En attente':r.moy>=10?'Admis':'À renforcer'}</td></tr>`).join('')}</tbody></table><p class="note">${complete.length} candidat(s) avec au moins une note. Le classement est provisoire tant que toutes les épreuves ne sont pas notées.</p>`;
+}
+function supprimerSessionExamen(eid){if(!confirm('Supprimer cette session, ses épreuves et ses résultats ?'))return;const ids=db.epreuves.filter(x=>x.examen===eid).map(x=>x.id);db.resultatsExamens=db.resultatsExamens.filter(x=>!ids.includes(x.epreuve));db.epreuves=db.epreuves.filter(x=>x.examen!==eid);db.examens=db.examens.filter(x=>x.id!==eid);save();}
+function imprimerPVExamens(){const content=document.getElementById('pv-examens').innerHTML;if(!content||content.includes('Créez ou sélectionnez')){alert('Sélectionnez une session avec des candidats.');return;}const w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}w.document.write(`<html><head><title>Procès-verbal – Michel Enseigne</title><style>body{font:13px Arial;padding:24px;color:#172338}h2,h3{text-align:center}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:7px;text-align:left}th{background:#eee}.note{font-size:11px}</style></head><body><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE</h2>${content}<p style="margin-top:45px">Le Directeur des Études ____________________ &nbsp;&nbsp; Le Chef d'établissement ____________________</p></body></html>`);w.document.close();w.focus();w.print();}
+window.supprimerSessionExamen=supprimerSessionExamen;window.imprimerPVExamens=imprimerPVExamens;
+document.getElementById('form-examen').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(!d.classe){alert('Sélectionnez une classe.');return;}db.examens.push({...d,id:id()});e.target.reset();save();alert('Session d’examen créée.');});
+document.getElementById('form-epreuve').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(!db.examens.some(x=>x.id===d.examen)){alert('Choisissez une session valide.');return;}if(Number(d.maximum)<=0||Number(d.coefficient)<=0||d.fin<=d.debut){alert('Vérifiez la note maximale, le coefficient et les horaires.');return;}db.epreuves.push({...d,id:id(),maximum:Number(d.maximum),coefficient:Number(d.coefficient)});e.target.reset();document.querySelector('#form-epreuve [name=date]').value=today();save();alert('Épreuve programmée.');});
+document.getElementById('form-resultat').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target),ep=db.epreuves.find(x=>x.id===d.epreuve);if(!ep||ep.examen!==d.examen||!student(d.eleve)){alert('Vérifiez la session, l’épreuve et le candidat.');return;}const note=Number(d.note);if(!Number.isFinite(note)||note<0||note>Number(ep.maximum)){alert(`La note doit être comprise entre 0 et ${ep.maximum}.`);return;}const old=db.resultatsExamens.find(x=>x.epreuve===d.epreuve&&x.eleve===d.eleve);if(old){if(!confirm('Une note existe déjà pour cet élève et cette épreuve. La remplacer ?'))return;Object.assign(old,{note,observation:d.observation});}else db.resultatsExamens.push({...d,id:id(),note});e.target.reset();save();alert('Résultat enregistré.');});
+['resultat-session','pv-session'].forEach(idEl=>document.getElementById(idEl).addEventListener('change',renderExamens));document.getElementById('resultat-epreuve').addEventListener('change',()=>{const ep=db.epreuves.find(x=>x.id===document.getElementById('resultat-epreuve').value);document.getElementById('resultat-info').textContent=ep?`Note maximale : ${ep.maximum}/20 • Coefficient : ${ep.coefficient}`:'Choisissez une épreuve.';});
+
+// Module Bibliothèque : catalogue, disponibilité, prêts et retours.
+function exemplairesDisponibles(livreId){const l=db.bibliotheque.find(x=>x.id===livreId);if(!l)return 0;const enCours=db.emprunts.filter(x=>x.livre===livreId&&!x.dateRetourEffective).length;return Math.max(0,Number(l.quantite||0)-enCours);}
+function renderBibliotheque(){
+ const q=(document.getElementById('recherche-livre')?.value||'').toLowerCase().trim();
+ const liste=document.getElementById('liste-livres');if(!liste)return;
+ liste.innerHTML=db.bibliotheque.filter(l=>(l.titre+' '+(l.auteur||'')+' '+(l.categorie||'')+' '+(l.code||'')).toLowerCase().includes(q)).map(l=>`<div class="item"><div><b>${esc(l.titre)}</b><small>${esc(l.auteur||'Auteur non renseigné')} • ${esc(l.categorie||'Sans catégorie')} • ${exemplairesDisponibles(l.id)}/${Number(l.quantite||0)} disponible(s)${l.emplacement?' • '+esc(l.emplacement):''}</small></div><div class="item-actions"><button class="danger" onclick="supprimerLivre('${l.id}')">Supprimer</button></div></div>`).join('')||'<div class="empty">Aucun livre dans le catalogue.</div>';
+ const sel=document.getElementById('emprunt-livre'),old=sel.value;sel.innerHTML='<option value="">Choisir un livre disponible</option>'+db.bibliotheque.filter(l=>exemplairesDisponibles(l.id)>0).map(l=>`<option value="${l.id}">${esc(l.titre)} (${exemplairesDisponibles(l.id)} disponible(s))</option>`).join('');sel.value=db.bibliotheque.some(l=>l.id===old&&exemplairesDisponibles(l.id)>0)?old:'';
+ const es=document.getElementById('emprunt-eleve'),oe=es.value;es.innerHTML='<option value="">Autre emprunteur</option>'+db.eleves.map(e=>`<option value="${e.id}">${esc(e.nom)} ${esc(e.prenom)} – ${esc(e.classe)}</option>`).join('');es.value=db.eleves.some(e=>e.id===oe)?oe:'';
+ const open=db.emprunts.filter(x=>!x.dateRetourEffective);const todayStr=today();const late=open.filter(x=>x.retourPrevu&&x.retourPrevu<todayStr);document.getElementById('bib-en-cours').textContent=open.length;document.getElementById('bib-retard').textContent=late.length;document.getElementById('bib-dispo').textContent=db.bibliotheque.reduce((n,l)=>n+exemplairesDisponibles(l.id),0);
+ document.getElementById('liste-emprunts').innerHTML=open.slice().sort((a,b)=>(a.retourPrevu||'').localeCompare(b.retourPrevu||'')).map(x=>{const l=db.bibliotheque.find(z=>z.id===x.livre);const e=student(x.eleve);const nom=e?`${e.nom} ${e.prenom} (${e.classe})`:x.emprunteur||'Emprunteur non précisé';const isLate=x.retourPrevu&&x.retourPrevu<todayStr;return `<div class="item"><div><b>${esc(l?.titre||'Livre supprimé')}</b><small>${esc(nom)} • Emprunt : ${esc(x.date)} • Retour prévu : ${esc(x.retourPrevu)} ${isLate?'• EN RETARD':''}</small></div><button class="secondary" onclick="retournerLivre('${x.id}')">Enregistrer le retour</button></div>`}).join('')||'<div class="empty">Aucun emprunt en cours.</div>';
+ document.getElementById('historique-retours').innerHTML=db.emprunts.filter(x=>x.dateRetourEffective).slice().reverse().slice(0,30).map(x=>{const l=db.bibliotheque.find(z=>z.id===x.livre);const e=student(x.eleve);return `<div class="item"><div><b>${esc(l?.titre||'Livre supprimé')}</b><small>${esc(e?e.nom+' '+e.prenom:(x.emprunteur||'Autre emprunteur'))} • Emprunt : ${esc(x.date)} • Retourné le : ${esc(x.dateRetourEffective)}</small></div></div>`}).join('')||'<div class="empty">Aucun retour enregistré.</div>';
+}
+function supprimerLivre(idLivre){if(db.emprunts.some(x=>x.livre===idLivre&&!x.dateRetourEffective)){alert('Impossible de supprimer ce livre : un emprunt est encore en cours.');return;}if(!confirm('Supprimer ce livre du catalogue ?'))return;db.bibliotheque=db.bibliotheque.filter(x=>x.id!==idLivre);save();}
+function retournerLivre(idEmprunt){const x=db.emprunts.find(z=>z.id===idEmprunt);if(!x||x.dateRetourEffective)return;if(!confirm('Confirmer le retour de cet exemplaire ?'))return;x.dateRetourEffective=today();save();alert('Retour enregistré. L’exemplaire est de nouveau disponible.');}
+function imprimerBibliotheque(){const rows=db.bibliotheque.map(l=>`<tr><td>${esc(l.titre)}</td><td>${esc(l.auteur||'')}</td><td>${esc(l.categorie||'')}</td><td>${Number(l.quantite||0)}</td><td>${exemplairesDisponibles(l.id)}</td><td>${esc(l.emplacement||'')}</td></tr>`).join('');const w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}w.document.write(`<html><head><title>Bibliothèque – Michel Enseigne</title><style>body{font:13px Arial;padding:24px;color:#172338}h2{text-align:center}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px;text-align:left}</style></head><body><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE<br>ÉTAT DE LA BIBLIOTHÈQUE – 2026–2027</h2><table><tr><th>Titre</th><th>Auteur</th><th>Catégorie</th><th>Total</th><th>Disponible</th><th>Emplacement</th></tr>${rows}</table></body></html>`);w.document.close();w.focus();w.print();}
+window.supprimerLivre=supprimerLivre;window.retournerLivre=retournerLivre;window.imprimerBibliotheque=imprimerBibliotheque;
+document.getElementById('form-livre').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);const q=Number(d.quantite);if(!d.titre.trim()||!Number.isInteger(q)||q<1){alert('Saisissez un titre et une quantité entière supérieure à zéro.');return;}db.bibliotheque.push({...d,id:id(),quantite:q});e.target.reset();document.querySelector('#form-livre [name=quantite]').value=1;save();alert('Livre ajouté au catalogue.');});
+document.getElementById('form-emprunt').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(!d.livre||!exemplairesDisponibles(d.livre)){alert('Choisissez un livre disponible.');return;}if(!d.eleve&&!d.emprunteur.trim()){alert('Indiquez un élève ou le nom de l’autre emprunteur.');return;}if(!d.date||!d.retourPrevu||d.retourPrevu<d.date){alert('La date de retour doit être égale ou postérieure à la date d’emprunt.');return;}db.emprunts.push({...d,id:id(),dateRetourEffective:''});e.target.reset();document.querySelector('#form-emprunt [name=date]').value=today();save();alert('Emprunt enregistré.');});
+document.getElementById('recherche-livre').addEventListener('input',renderBibliotheque);document.getElementById('emprunt-eleve').addEventListener('change',e=>{if(e.target.value)document.querySelector('#form-emprunt [name=emprunteur]').value='';});document.querySelector('#form-emprunt [name=date]').value=today();
+
+// Module Transport scolaire
+function renderTransport(){
+ const fill=(id,items,placeholder,label)=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML=`<option value="">${placeholder}</option>`+items.map(x=>`<option value="${x.id}">${esc(label(x))}</option>`).join('');el.value=items.some(x=>x.id===old)?old:'';};
+ fill('transport-vehicule',db.vehicules,'Choisir un véhicule',v=>`${v.nom} – ${v.immatriculation}`);
+ fill('entretien-vehicule',db.vehicules,'Choisir un véhicule',v=>`${v.nom} – ${v.immatriculation}`);
+ fill('transport-eleve',db.eleves,'Choisir un élève',e=>`${e.nom} ${e.prenom} – ${e.classe}`);
+ fill('transport-circuit',db.circuitsTransport,'Choisir un circuit',c=>c.nom);
+ const inscr=db.inscriptionsTransport.filter(i=>i.actif!==false);
+ fill('transport-inscription',inscr,'Choisir un élève inscrit',i=>{const e=student(i.eleve),c=db.circuitsTransport.find(x=>x.id===i.circuit);return `${e?e.nom+' '+e.prenom:'Élève'} – ${c?.nom||'Circuit'}`;});
+ document.getElementById('tr-vehicules').textContent=db.vehicules.length;
+ document.getElementById('tr-inscrits').textContent=inscr.length;
+ document.getElementById('tr-encaisse').textContent=money(db.paiementsTransport.reduce((a,x)=>a+Number(x.montant||0),0));
+ document.getElementById('tr-entretien').textContent=money(db.entretiensTransport.reduce((a,x)=>a+Number(x.cout||0),0));
+ document.getElementById('liste-vehicules').innerHTML=db.vehicules.map(v=>{const cs=db.circuitsTransport.filter(c=>c.vehicule===v.id);return `<div class="item"><div><b>${esc(v.nom)} – ${esc(v.immatriculation)}</b><small>${v.capacite} places • Chauffeur : ${esc(v.chauffeur)} • ${esc(v.telephone||'Téléphone non renseigné')} • Accompagnateur : ${esc(v.accompagnateur||'Non renseigné')}</small><small>${cs.map(c=>`${esc(c.nom)} (${money(c.tarif)}/mois) – ${esc(c.arrets)}`).join('<br>')||'Aucun circuit affecté'}</small></div><span class="note">${cs.length} circuit(s)</span></div>`}).join('')||'<div class="empty">Aucun véhicule enregistré.</div>';
+ document.getElementById('liste-inscrits-transport').innerHTML=inscr.map(i=>{const e=student(i.eleve),c=db.circuitsTransport.find(x=>x.id===i.circuit);return `<div class="item"><div><b>${esc(e?e.nom+' '+e.prenom:'Élève supprimé')}</b><small>${esc(e?.classe||'')} • ${esc(c?.nom||'Circuit supprimé')} • Début : ${esc(i.dateDebut)} • Parent : ${esc(i.telephoneParent||'Non renseigné')}</small></div><span class="note">${money(c?.tarif||0)}/mois</span></div>`}).join('')||'<div class="empty">Aucun élève inscrit au transport.</div>';
+ document.getElementById('liste-paiements-transport').innerHTML=db.paiementsTransport.slice().reverse().map(p=>{const i=db.inscriptionsTransport.find(x=>x.id===p.inscription),e=i&&student(i.eleve);return `<div class="item"><div><b>${money(p.montant)} – ${esc(e?e.nom+' '+e.prenom:'Élève')}</b><small>${esc(p.mois)} • ${esc(p.date)}</small></div></div>`}).join('')||'<div class="empty">Aucun paiement transport.</div>';
+ document.getElementById('liste-entretien-transport').innerHTML=db.entretiensTransport.slice().reverse().map(x=>{const v=db.vehicules.find(z=>z.id===x.vehicule);return `<div class="item"><div><b>${esc(v?.nom||'Véhicule')} – ${esc(x.motif)}</b><small>${esc(x.date)} • ${money(x.cout)}</small></div></div>`}).join('')||'<div class="empty">Aucune dépense enregistrée.</div>';
+}
+function imprimerTransport(){const rows=db.inscriptionsTransport.filter(i=>i.actif!==false).map(i=>{const e=student(i.eleve),c=db.circuitsTransport.find(x=>x.id===i.circuit);return `<tr><td>${esc(e?e.nom+' '+e.prenom:'Élève')}</td><td>${esc(e?.classe||'')}</td><td>${esc(c?.nom||'')}</td><td>${esc(c?.arrets||'')}</td><td>${esc(i.telephoneParent||'')}</td></tr>`}).join('');const w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}w.document.write(`<html><head><title>Transport scolaire</title><style>body{font:13px Arial;padding:24px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px;text-align:left}</style></head><body><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE<br>LISTE DES ÉLÈVES INSCRITS AU TRANSPORT – 2026–2027</h2><table><tr><th>Élève</th><th>Classe</th><th>Circuit</th><th>Arrêts</th><th>Contact parent</th></tr>${rows}</table></body></html>`);w.document.close();w.focus();w.print();}
+window.imprimerTransport=imprimerTransport;
+document.getElementById('form-vehicule').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target),cap=Number(d.capacite);if(!Number.isInteger(cap)||cap<1){alert('La capacité doit être un nombre entier positif.');return;}if(db.vehicules.some(v=>v.immatriculation.toLowerCase()===d.immatriculation.toLowerCase())){alert('Cette immatriculation existe déjà.');return;}db.vehicules.push({...d,id:id(),capacite:cap});e.target.reset();save();alert('Véhicule enregistré.');});
+document.getElementById('form-circuit').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(!db.vehicules.some(v=>v.id===d.vehicule)){alert('Choisissez un véhicule valide.');return;}db.circuitsTransport.push({...d,id:id(),tarif:Number(d.tarif)});e.target.reset();save();alert('Circuit enregistré.');});
+document.getElementById('form-inscription-transport').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(!student(d.eleve)||!db.circuitsTransport.some(c=>c.id===d.circuit)){alert('Choisissez un élève et un circuit valides.');return;}if(db.inscriptionsTransport.some(i=>i.eleve===d.eleve&&i.actif!==false)){alert('Cet élève possède déjà une inscription active au transport.');return;}const c=db.circuitsTransport.find(x=>x.id===d.circuit),count=db.inscriptionsTransport.filter(i=>i.circuit===c.id&&i.actif!==false).length,v=db.vehicules.find(x=>x.id===c.vehicule);if(v&&count>=Number(v.capacite)){alert('La capacité du véhicule affecté à ce circuit est atteinte.');return;}db.inscriptionsTransport.push({...d,id:id(),actif:true});e.target.reset();save();alert('Élève inscrit au transport.');});
+document.getElementById('form-paiement-transport').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target),m=Number(d.montant);if(!db.inscriptionsTransport.some(i=>i.id===d.inscription)||!Number.isFinite(m)||m<=0){alert('Vérifiez l’inscription et le montant.');return;}if(db.paiementsTransport.some(p=>p.inscription===d.inscription&&p.mois===d.mois)){if(!confirm('Un paiement existe déjà pour cet élève et ce mois. Enregistrer quand même ?'))return;}db.paiementsTransport.push({...d,id:id(),montant:m});e.target.reset();document.querySelector('#form-paiement-transport [name=date]').value=today();save();alert('Paiement transport enregistré.');});
+document.getElementById('form-entretien').addEventListener('submit',e=>{e.preventDefault();const d=data(e.target),cout=Number(d.cout);if(!db.vehicules.some(v=>v.id===d.vehicule)||!Number.isFinite(cout)||cout<0){alert('Vérifiez le véhicule et le coût.');return;}db.entretiensTransport.push({...d,id:id(),cout});e.target.reset();document.querySelector('#form-entretien [name=date]').value=today();save();alert('Entretien enregistré.');});
+document.querySelector('#form-paiement-transport [name=date]').value=today();document.querySelector('#form-entretien [name=date]').value=today();
+
+// Module Vie scolaire – calendrier, réunions, devoirs, discipline et rapports.
+function renderVieScolaire(){
+ const fill=(id,items,placeholder,label)=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML=`<option value="">${placeholder}</option>`+items.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');el.value=items.includes(old)?old:'';};
+ const classes=[...new Set([...db.classes.map(c=>typeof c==='string'?c:(c.nom||c.classe||'')),...db.eleves.map(e=>e.classe||'')].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ fill('vs-classe-devoir',classes,'Choisir une classe',x=>x);
+ const ens=document.getElementById('vs-enseignant-devoir');if(ens){const old=ens.value;ens.innerHTML='<option value="">Non précisé</option>'+db.personnel.map(x=>`<option value="${esc(x.nom||x.nomComplet||'')}">${esc(x.nom||x.nomComplet||'Personnel')}</option>`).join('');ens.value=old;}
+ const es=document.getElementById('vs-eleve-discipline');if(es){const old=es.value;es.innerHTML='<option value="">Choisir un élève</option>'+db.eleves.slice().sort((a,b)=>(a.nom+' '+a.prenom).localeCompare(b.nom+' '+b.prenom,'fr')).map(e=>`<option value="${e.id}">${esc(e.nom)} ${esc(e.prenom)} – ${esc(e.classe)}</option>`).join('');es.value=old;}
+ const now=today();document.getElementById('vs-evenements').textContent=db.evenementsVS.filter(x=>x.date>=now).length;document.getElementById('vs-devoirs').textContent=db.devoirsVS.filter(x=>x.dateRemise>=now).length;document.getElementById('vs-discipline').textContent=db.disciplineVS.length;document.getElementById('vs-reunions').textContent=db.reunionsVS.filter(x=>x.date.slice(0,10)>=now).length;
+ document.getElementById('liste-evenements').innerHTML=db.evenementsVS.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="item"><div><b>${esc(x.titre)}</b><small>${esc(x.date)} • ${esc(x.type)} • ${esc(x.lieu||'Lieu non précisé')}</small><small>${esc(x.description||'')}</small></div><button class="danger" onclick="supprimerVS('evenementsVS','${x.id}')">Supprimer</button></div>`).join('')||'<div class="empty">Aucun événement enregistré.</div>';
+ document.getElementById('liste-reunions').innerHTML=db.reunionsVS.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="item"><div><b>${esc(x.objet)}</b><small>${esc(x.date.replace('T',' à '))} • ${esc(x.lieu||'Lieu à préciser')} • Responsable : ${esc(x.responsable||'Non précisé')}</small><small>${esc(x.ordreJour||'')}</small></div><button class="danger" onclick="supprimerVS('reunionsVS','${x.id}')">Supprimer</button></div>`).join('')||'<div class="empty">Aucune réunion programmée.</div>';
+ document.getElementById('liste-devoirs').innerHTML=db.devoirsVS.slice().sort((a,b)=>a.dateRemise.localeCompare(b.dateRemise)).map(x=>`<div class="item"><div><b>${esc(x.matiere)} – ${esc(x.classe)}</b><small>À remettre le ${esc(x.dateRemise)} • Enseignant : ${esc(x.enseignant||'Non précisé')}</small><small>${esc(x.consigne)}</small></div><button class="danger" onclick="supprimerVS('devoirsVS','${x.id}')">Supprimer</button></div>`).join('')||'<div class="empty">Aucun devoir ou TD enregistré.</div>';
+ document.getElementById('liste-discipline').innerHTML=db.disciplineVS.slice().reverse().map(x=>{const e=student(x.eleve);return `<div class="item"><div><b>${esc(e?e.nom+' '+e.prenom:'Élève')} – ${esc(x.nature)}</b><small>${esc(x.date)} • ${esc(e?.classe||'')} • Responsable : ${esc(x.responsable||'Non précisé')}</small><small>${esc(x.motif)}</small></div><button class="danger" onclick="supprimerVS('disciplineVS','${x.id}')">Supprimer</button></div>`}).join('')||'<div class="empty">Aucun fait disciplinaire ou mérite enregistré.</div>';
+ document.getElementById('liste-rapports-vs').innerHTML=db.rapportsVS.slice().reverse().map(x=>`<div class="item"><div><b>${esc(x.type)} – ${esc(x.date)}</b><small>${esc(x.cible||'Établissement')} • Rédacteur : ${esc(x.redacteur)}</small><small>${esc(x.contenu)}</small></div><button class="danger" onclick="supprimerVS('rapportsVS','${x.id}')">Supprimer</button></div>`).join('')||'<div class="empty">Aucun rapport enregistré.</div>';
+}
+function supprimerVS(type,rid){if(!confirm('Supprimer cet enregistrement ?'))return;db[type]=db[type].filter(x=>x.id!==rid);save();}
+function imprimerRapportsVS(){const rows=db.rapportsVS.slice().reverse();if(!rows.length){alert('Aucun rapport à imprimer.');return;}const w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pop-up pour imprimer.');return;}w.document.write(`<html><head><title>Rapports de vie scolaire</title><style>body{font:13px Arial;padding:24px;color:#172338}h2{text-align:center}article{border-bottom:1px solid #ccc;padding:12px 0}small{color:#555}</style></head><body><h2>COMPLEXE SCOLAIRE MICHEL ENSEIGNE<br>RAPPORTS DE VIE SCOLAIRE – 2026–2027</h2>${rows.map(x=>`<article><b>${esc(x.type)} – ${esc(x.date)}</b><p>${esc(x.cible||'Établissement')} • Rédacteur : ${esc(x.redacteur)}</p><p>${esc(x.contenu)}</p></article>`).join('')}</body></html>`);w.document.close();w.focus();w.print();}
+for(const [form,key] of [['form-evenement','evenementsVS'],['form-reunion','reunionsVS'],['form-devoir','devoirsVS'],['form-discipline','disciplineVS'],['form-rapport-vs','rapportsVS']]){document.getElementById(form).addEventListener('submit',e=>{e.preventDefault();const d=data(e.target);if(form==='form-discipline'&&!student(d.eleve)){alert('Sélectionnez un élève valide.');return;}db[key].push({...d,id:id()});e.target.reset();const dateField=e.target.querySelector('[name=date]');if(dateField)dateField.value=today();save();alert('Enregistrement effectué.');});}
+for(const sel of ['#form-evenement [name=date]','#form-discipline [name=date]','#form-rapport-vs [name=date]'])document.querySelector(sel).value=today();
+
+document.getElementById('exporter').addEventListener('click',()=>{
+ const bundle={format:'ME_BACKUP_V20',createdAt:new Date().toISOString(),schoolYear:'2026-2027',currency:'FCFA',data:db,users:users,audit:auditLog};
+ downloadJson(JSON.stringify(bundle,null,2),'sauvegarde-complete-michel-enseigne-2026-2027.json');
+ document.getElementById('etat-import').textContent='Sauvegarde complète téléchargée. Conservez ce fichier dans un endroit sûr.';
+});
+document.getElementById('backup-now').addEventListener('click',()=>{makeLocalBackup();document.getElementById('etat-import').textContent='Copie locale créée. Téléchargez-la aussi pour la conserver hors du navigateur.';});
+document.getElementById('importer').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const x=JSON.parse(await f.text());const isBundle=x&&x.format==='ME_BACKUP_V20';const restored=isBundle?x.data:x;
+  if(!restored||!Array.isArray(restored.eleves)||!Array.isArray(restored.paiements)||!Array.isArray(restored.presences)||!Array.isArray(restored.notes))throw Error('Fichier incompatible');
+  const summary=`Élèves : ${restored.eleves.length}\nPaiements : ${restored.paiements.length}\nPrésences : ${restored.presences.length}\nNotes : ${restored.notes.length}\n\nLa restauration remplacera les données actuellement ouvertes.`;
+  if(!confirm('Vérification avant restauration\n\n'+summary+'\n\nContinuer ?'))return;
+  db=restored;
+  if(isBundle&&Array.isArray(x.users)){users=x.users;localStorage.setItem(USERS_KEY,JSON.stringify(users));}
+  if(isBundle&&Array.isArray(x.audit)){auditLog=x.audit;localStorage.setItem(AUDIT_KEY,JSON.stringify(auditLog));}
+  const arrayKeys=['preinscriptions','capacitesAdmissions','suivisPedagogiques','evaluationsPersonnel','stockArticles','stockMouvements','personnel','salaires','classes','emploisTemps','dossiersAdmin','mouvements','communications','comptabilite','examens','epreuves','resultatsExamens','bibliotheque','emprunts','vehicules','circuitsTransport','inscriptionsTransport','paiementsTransport','entretiensTransport','evenementsVS','reunionsVS','devoirsVS','disciplineVS','rapportsVS'];
+  arrayKeys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[];});
+  localStorage.setItem(KEY,JSON.stringify(db));auditSnapshot=JSON.stringify(db);makeLocalBackup();render();if(typeof renderUsers==='function')renderUsers();if(typeof renderControl==='function')renderControl();
+  document.getElementById('etat-import').textContent=isBundle?'Sauvegarde complète restaurée (données, comptes et journal).':'Ancienne sauvegarde de données restaurée. Les comptes et le journal existants ont été conservés.';
+ }catch(err){document.getElementById('etat-import').textContent='Fichier invalide ou incompatible. Aucune restauration effectuée.';}
+ e.target.value='';
+});
+updateBackupUI();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+if(document.querySelector('#form-suivi-pedagogique [name=date]'))document.querySelector('#form-suivi-pedagogique [name=date]').value=today();
+
+// V18 – comptes locaux et visibilité des modules par fonction.
+const USERS_KEY='michelEnseigneUsersV18';
+let users=JSON.parse(localStorage.getItem(USERS_KEY)||'[]');
+let currentUser=null;
+const moduleAccess={
+ promoteur:['preinscriptions','controle','espaceParents','accueil','eleves','paiements','recouvrement','finances','presences','notes','personnel','evaluationsPersonnel','suiviPedagogique','organisation','administratif','communication','comptabilite','stocks','examens','bibliotheque','transport','vieScolaire','sauvegarde','utilisateurs'],
+ dg:['preinscriptions','espaceParents','accueil','eleves','paiements','recouvrement','finances','presences','notes','personnel','evaluationsPersonnel','suiviPedagogique','organisation','administratif','communication','comptabilite','stocks','examens','bibliotheque','transport','vieScolaire','sauvegarde'],
+ etudes:['espaceParents','accueil','eleves','presences','notes','suiviPedagogique','organisation','administratif','communication','examens','bibliotheque','vieScolaire'],
+ raf:['preinscriptions','espaceParents','accueil','eleves','paiements','recouvrement','finances','personnel','comptabilite','stocks','transport','sauvegarde'],
+ caisse:['accueil','eleves','paiements','finances'],
+ surveillance:['accueil','eleves','presences','communication','vieScolaire','transport']
+};
+const roleNames={promoteur:'Promoteur',dg:'Directeur général',etudes:'Directeur des études',raf:'Comptable / RAF',caisse:'Caissière',surveillance:'Surveillant général'};
+function showAuth(){document.getElementById('auth-screen').style.display='flex';}
+function applyAccess(){
+ const allowed=moduleAccess[currentUser.role]||[];
+ document.querySelectorAll('.tabs button').forEach(b=>{b.style.display=allowed.includes(b.dataset.tab)?'':'none';});
+ document.querySelectorAll('.panel').forEach(panel=>{if(!allowed.includes(panel.id))panel.classList.remove('active');});
+ const first=allowed.includes('accueil')?'accueil':allowed[0];
+ document.querySelectorAll('.tabs button,.panel').forEach(x=>x.classList.remove('active'));
+ const btn=document.querySelector(`.tabs button[data-tab="${first}"]`);if(btn)btn.classList.add('active');
+ const panel=document.getElementById(first);if(panel)panel.classList.add('active');
+ document.getElementById('auth-screen').style.display='none';
+ const si=document.getElementById('session-info');if(si)si.textContent=`Connecté : ${currentUser.nom} – ${roleNames[currentUser.role]||currentUser.role}`;
+ if(first==='accueil')render();
+ if(first==='preinscriptions')renderAdmissions();
+}
+function renderUsers(){const box=document.getElementById('liste-utilisateurs');if(!box)return;box.innerHTML=users.map(u=>`<div class="item"><div><b>${esc(u.nom)}</b><small>${esc(u.login)} • ${esc(roleNames[u.role]||u.role)}</small></div>${u.role==='promoteur'?'<span class="note">Administrateur principal</span>':`<button class="danger" type="button" onclick="deleteUser('${u.id}')">Supprimer</button>`}</div>`).join('')||'<div class="empty">Aucun compte secondaire.</div>';}
+function deleteUser(uid){if(!currentUser||currentUser.role!=='promoteur')return;if(confirm('Supprimer ce compte utilisateur ?')){const removed=users.find(u=>u.id===uid);users=users.filter(u=>u.id!==uid);localStorage.setItem(USERS_KEY,JSON.stringify(users));pushAudit('SUPPRESSION DE COMPTE','Utilisateur',removed?removed.nom+' – '+removed.login:uid);renderUsers();renderControl();}}
+
+document.getElementById('form-suivi-pedagogique').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!student(d.eleve)){alert('Sélectionnez un élève valide.');return;}db.suivisPedagogiques.push({...d,id:id(),dateSaisie:today(),auteur:currentUser?currentUser.nom:'Session'});e.target.reset();e.target.querySelector('[name=date]').value=today();save();alert('Suivi pédagogique enregistré.');});
+document.getElementById('suivi-filtre-classe').addEventListener('change',renderSuiviPedagogique);
+document.getElementById('suivi-filtre-periode').addEventListener('change',renderSuiviPedagogique);
+document.getElementById('form-evaluation-personnel').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!db.personnel.some(t=>t.id===d.personnel)){alert('Sélectionnez un membre du personnel valide.');return;}for(const k of ['qualite','assiduite','ponctualite','discipline','equipe']){d[k]=Number(d[k]);if(d[k]<0||d[k]>5){alert('Les notes doivent être comprises entre 0 et 5.');return;}}db.evaluationsPersonnel.push({...d,id:id(),dateSaisie:today(),auteur:currentUser?currentUser.nom:'Session'});e.target.reset();e.target.querySelector('[name=periode]').value=today().slice(0,7);save();alert('Évaluation du personnel enregistrée.');});
+document.getElementById('eval-filtre-mois').addEventListener('change',renderEvaluationsPersonnel);document.getElementById('eval-filtre-personnel').addEventListener('change',renderEvaluationsPersonnel);
+document.querySelector('#form-evaluation-personnel [name=periode]').value=today().slice(0,7);
+document.getElementById('eval-filtre-mois').value=today().slice(0,7);
+ document.getElementById('generer-code-parent').addEventListener('click',()=>{let code;do{code=String(Math.floor(100000+Math.random()*900000));}while(db.codesParents.some(x=>x.code===code));document.getElementById('parent-code-value').value=code;});
+ document.getElementById('form-code-parent').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!student(d.eleve)){alert('Sélectionnez un élève.');return;}if(!/^\d{6}$/.test(d.code)){alert('Le code doit contenir 6 chiffres.');return;}if(db.codesParents.some(x=>x.code===d.code)){alert('Ce code existe déjà. Générez-en un autre.');return;}db.codesParents.push({id:id(),eleve:d.eleve,code:d.code,dateCreation:today()});save();renderEspaceParents();alert('Code parent enregistré. Remettez-le au parent en privé.');e.target.reset();});
+ document.getElementById('form-acces-parent').addEventListener('submit',e=>{e.preventDefault();afficherDossierParent(document.getElementById('parent-login-code').value.trim());});
+ document.getElementById('auth-form').addEventListener('submit',e=>{e.preventDefault();const login=document.getElementById('auth-user').value.trim().toLowerCase(),pin=document.getElementById('auth-pin').value;const u=users.find(x=>x.login===login&&x.pin===pin);if(!u){document.getElementById('auth-error').textContent='Identifiant ou code PIN incorrect.';return;}currentUser=u;pushAudit('CONNEXION','Session',u.nom+' – '+(roleNames[u.role]||u.role));document.getElementById('auth-error').textContent='';applyAccess();renderUsers();renderControl();});
+document.getElementById('form-user').addEventListener('submit',e=>{e.preventDefault();if(!currentUser||currentUser.role!=='promoteur'){alert('Seul le Promoteur peut créer des comptes.');return;}const d=Object.fromEntries(new FormData(e.target));d.login=d.login.trim().toLowerCase();if(users.some(u=>u.login===d.login)){alert('Cet identifiant existe déjà.');return;}users.push({id:'u'+Date.now(),nom:d.nom.trim(),login:d.login,pin:d.pin,role:d.role});localStorage.setItem(USERS_KEY,JSON.stringify(users));pushAudit('CRÉATION DE COMPTE','Utilisateur',d.nom+' – '+(roleNames[d.role]||d.role));e.target.reset();renderUsers();alert('Compte créé. Communiquez le PIN à son titulaire en privé.');});
+document.getElementById('btn-logout').addEventListener('click',()=>{if(currentUser)pushAudit('DÉCONNEXION','Session',currentUser.nom);currentUser=null;document.getElementById('auth-form').reset();showAuth();});
+if(users.length===0){document.getElementById('auth-title').textContent='Créer le compte Promoteur';document.getElementById('auth-help').textContent='Première utilisation : définissez votre identifiant et un PIN de 4 à 8 chiffres. Conservez-les précieusement.';document.getElementById('auth-form').addEventListener('submit',function setup(e){e.preventDefault();const login=document.getElementById('auth-user').value.trim().toLowerCase(),pin=document.getElementById('auth-pin').value;if(!/^[0-9]{4,8}$/.test(pin)){document.getElementById('auth-error').textContent='Le PIN doit contenir 4 à 8 chiffres.';return;}const admin={id:'admin-'+Date.now(),nom:'Promoteur',login,pin,role:'promoteur'};users=[admin];localStorage.setItem(USERS_KEY,JSON.stringify(users));currentUser=admin;pushAudit('CRÉATION DE COMPTE','Utilisateur',admin.nom+' – Promoteur');document.getElementById('auth-form').removeEventListener('submit',setup);applyAccess();renderUsers();renderControl();});}
+
+</script>
+</body></html>
