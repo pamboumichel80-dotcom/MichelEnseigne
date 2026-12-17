@@ -1,3 +1,14 @@
 plugins {
-    id 'com.android.application' version '8.7.3' apply false
+    id 'com.android.application'
+}
+android {
+    namespace 'cg.michelenseigne.gestion'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'cg.michelenseigne.gestion'
+        minSdk 23
+        targetSdk 35
+        versionCode 25
+        versionName '25.0'
+    }
 }
